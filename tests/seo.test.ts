@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { indexingEnabled, resolveSiteUrl, pageSchema, websiteSchema } from '../lib/seo';
-import { searchPages } from '../lib/content';
+import { pages, searchPages, serviceRedirects, services, serviceSeo } from '../lib/content';
 
 test('only production allows indexing, with staging override', () => {
   assert.equal(indexingEnabled({ NODE_ENV: 'development', SEO_INDEXING: 'true' }), false);
@@ -28,10 +28,17 @@ test('canonical origin rejects paths, credentials and non-web protocols', () => 
   for (const value of ['https://example.com/path', 'https://user:pass@example.com', 'javascript:alert(1)', 'https://example.com?q=x']) assert.throws(() => resolveSiteUrl(value));
 });
 test('sitemap excludes unfinished pages and service breadcrumbs preserve hierarchy', () => {
-  assert.equal(searchPages.length, 16);
+  assert.equal(searchPages.length, 10);
   for (const path of ['/privacy', '/cookies', '/terms', '/insights', '/careers', '/events']) assert.ok(!searchPages.includes(path));
-  const graph = pageSchema('/services/international-market-entry', 'International Market Entry', 'Market entry support')['@graph'];
+  const graph = pageSchema('/services/international-market-entry', 'Market Entry & International Expansion', 'Market entry support')['@graph'];
   const breadcrumb = graph.find(node => node['@type'] === 'BreadcrumbList')!;
-  assert.deepEqual((breadcrumb.itemListElement as {name:string;position:number}[]).map(item => [item.name, item.position]), [['Home', 1], ['Services', 2], ['International Market Entry', 3]]);
+  assert.deepEqual((breadcrumb.itemListElement as {name:string;position:number}[]).map(item => [item.name, item.position]), [['Home', 1], ['Services', 2], ['Market Entry & International Expansion', 3]]);
   assert.ok(graph.some(node => node['@type'] === 'Service'));
+});
+test('retired service URLs redirect to a live page and related services resolve', () => {
+  for (const [source, destination] of Object.entries(serviceRedirects)) {
+    assert.ok(!pages.includes(source), source);
+    assert.ok(pages.includes(destination), destination);
+  }
+  for (const service of services) for (const slug of serviceSeo[service.slug].related) assert.ok(services.some(item => item.slug === slug), slug);
 });

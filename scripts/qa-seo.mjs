@@ -5,7 +5,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 const root = process.env.QA_URL || 'http://127.0.0.1:3848';
 const indexable = process.env.QA_EXPECT_INDEXING !== 'false';
-const approved = ['/', '/about', '/services', '/who-we-help', '/our-approach', '/contact', ...['business-development', 'international-market-entry', 'international-representation', 'export-business-development', 'strategic-partnerships', 'business-establishment-support', 'mergers-acquisitions', 'business-funding-finance', 'investor-connections', 'legal-professional-services'].map(slug => '/services/' + slug)];
+const approved = ['/', '/about', '/services', '/who-we-help', '/our-approach', '/contact', ...['international-market-entry', 'international-representation', 'strategic-partnerships', 'growth-corporate-advisory'].map(slug => '/services/' + slug)];
 const browser = await chromium.launch();
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
@@ -104,5 +104,5 @@ try {
     assert.ok(await staticPage.locator('a[href="/services"]').count());
   }
   await staticContext.close();
-  console.log(`SEO QA passed (${indexable ? 'production' : 'nonindexable'}): 16 pages; unique metadata; canonicals; robots; sitemap; linked JSON-LD entities; images; internal links; redirects; draft noindex; 404; social image; 20 routes desktop/mobile accessibility and overflow. No enquiries submitted.`);
+  console.log(`SEO QA passed (${indexable ? 'production' : 'nonindexable'}): 10 pages; unique metadata; canonicals; robots; sitemap; linked JSON-LD entities; images; internal links; redirects; draft noindex; 404; social image; 14 routes desktop/mobile accessibility and overflow. No enquiries submitted.`);
 } finally { await browser.close(); }

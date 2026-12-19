@@ -25,10 +25,10 @@ These observations suggest that the main challenge is entity ambiguity plus the 
 
 - Replaced global noindex/nofollow and crawl blocking with production index/follow metadata and public crawling. Development and Vercel previews remain blocked. Production builds on the official origin are indexable by default; staging builds on that origin must set SEO_INDEXING=false. See outputs/seo/SEO_AUDIT_REPORT.md for the 13 October follow-up audit.
 - Centralized the canonical domain in SITE_URL, defaulting to https://vedagroup.uk. SITE_ORIGIN remains the separate enquiry security setting. No email integration, credentials or request handling was changed.
-- Added unique branded titles, descriptions, canonical URLs, Open Graph URLs and Twitter cards across the six main routes and ten service pages.
+- Added unique branded titles, descriptions, canonical URLs, Open Graph URLs and Twitter cards across the six main routes and four service pages.
 - Added Organization and WebSite identity markup, page markup, service markup and hierarchical BreadcrumbList markup. The follow-up audit restored the layout graph after finding it had regressed to minimal Organization-only markup. Details come from existing public copy; no fictional address, founder, reviews or social profiles were added.
 - Added accessible service breadcrumbs with Home > Services > Service and preserved existing navigation and all service links.
-- Produced an XML sitemap of the 16 substantive pages. Empty Insights and the three legal drafts retain noindex and are excluded. Sitemap timestamps are omitted because there is no reliable editorial modification-date source. Arbitrary priorities and change frequencies were removed.
+- Produced an XML sitemap of the 10 substantive pages. Empty Insights and the three legal drafts retain noindex and are excluded. Sitemap timestamps are omitted because there is no reliable editorial modification-date source. Arbitrary priorities and change frequencies were removed.
 - Added a share image generated locally by Next.js and a favicon consistent with the existing temporary wordmark. Neither is represented as an approved corporate logo.
 - Added optional GOOGLE_SITE_VERIFICATION support. This does not verify an account until the actual token is configured and Google confirms ownership.
 - Reinforced the brand and service identity in the visible home-page introduction.
@@ -45,18 +45,14 @@ Each route has a distinct purpose. Titles already include the brand; description
 | /who-we-help | Veda Group support for exporters, manufacturers, institutions and businesses |
 | /our-approach | Veda Group business development process |
 | /contact | Contact Veda Group; discuss an opportunity |
-| /services/business-development | Commercial opportunity and relationship development |
-| /services/international-market-entry | International market entry; exploring India market entry |
-| /services/international-representation | Country/territory commercial representation |
-| /services/export-business-development | Export buyer, distributor and channel exploration |
-| /services/strategic-partnerships | Commercial partnerships and joint venture exploration |
-| /services/business-establishment-support | Coordination with local establishment specialists |
-| /services/mergers-acquisitions | Acquisition target/buyer introductions and early discussions |
-| /services/business-funding-finance | Introductions to banks, lenders and finance providers |
-| /services/investor-connections | Investor and capital-raising specialist introductions |
-| /services/legal-professional-services | Introductions to independent lawyers, accountants and advisers |
+| /services/international-market-entry | Market entry and international expansion |
+| /services/international-representation | Commercial representation and outsourced business development |
+| /services/strategic-partnerships | Business development, distributor and channel partnerships, joint ventures |
+| /services/growth-corporate-advisory | Growth planning, commercial strategy and opportunity assessment |
 
-Funding, investment, legal and transaction copy retains its actual service limitations. SEO descriptions must not imply regulated advice that the firm does not provide. Search demand or keyword volumes have not been measured; this is an intent map grounded in existing content.
+Retired service URLs redirect permanently to the closest current page; see `serviceRedirects` in `lib/content.ts`.
+
+Legal and transaction copy retains its actual service limitations. SEO descriptions must not imply regulated advice that the firm does not provide. Search demand or keyword volumes have not been measured; this is an intent map grounded in existing content.
 
 ## Highest-priority work before and immediately after deployment
 
@@ -93,7 +89,7 @@ After deployment, measure mobile PageSpeed Insights and Search Console Core Web 
 
 ## Verification commands
 
-Run npm test, npm run typecheck and npm run build. Start the production build on port 3848 with npm run start -- --port 3848, then run node scripts/qa-seo.mjs. The browser check covers all 16 sitemap pages, unique metadata, canonical/OG consistency, production crawl/index rules, parseable JSON-LD, draft exclusions, unknown-service 404, social image, and selected desktop/mobile accessibility and overflow checks. It sends no enquiries. Screenshots are stored in ignored test-results/. For a different local port use QA_URL; the QA expects the owner-confirmed canonical domain.
+Run npm test, npm run typecheck and npm run build. Start the production build on port 3848 with npm run start -- --port 3848, then run node scripts/qa-seo.mjs. The browser check covers all 10 sitemap pages, unique metadata, canonical/OG consistency, production crawl/index rules, parseable JSON-LD, draft exclusions, unknown-service 404, social image, and selected desktop/mobile accessibility and overflow checks. It sends no enquiries. Screenshots are stored in ignored test-results/. For a different local port use QA_URL; the QA expects the owner-confirmed canonical domain.
 
 ## Primary guidance
 

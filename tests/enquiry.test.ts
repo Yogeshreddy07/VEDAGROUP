@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { validateEnquiry } from '../lib/enquiry';
-const valid={name:'Sample Person',email:'sample@example.com',phone:'+442079460958',organisation:'Sample company',market:'UK',service:'business-development',message:'A sample opportunity for local testing only.',privacy:true,website:''};
+const valid={name:'Sample Person',email:'sample@example.com',phone:'+442079460958',organisation:'Sample company',market:'UK',service:'strategic-partnerships',message:'A sample opportunity for local testing only.',privacy:true,website:''};
 test('accepts a valid enquiry with optional fields omitted',()=>{assert.deepEqual(validateEnquiry({...valid,organisation:'',market:'',service:''}).errors,{})});
 test('requires name, valid email, phone, meaningful message and acknowledgement',()=>{const {errors}=validateEnquiry({name:'',email:'invalid',message:'short',privacy:false});assert.deepEqual(Object.keys(errors),['name','email','phone','message','privacy'])});
 test('rejects email header injection and unknown services',()=>{const {errors}=validateEnquiry({...valid,email:'test@example.com\r\nBcc: other@example.com',service:'unapproved'});assert.ok(errors.email);assert.ok(errors.service)});

@@ -56,6 +56,6 @@ Record owner approval of imagery before launch; the photographs illustrate inter
 
 ## Design and route map
 
-Home → introduction → six services → audiences → relationship-led growth → five-stage approach → about → enquiry CTA. Navy, muted teal, white and neutral grey; consistent typography, borders, spacing and responsive layouts. All six service detail pages include potential situations, support, engagement start and availability qualifications. Legal drafts and inactive Insights are separate routes.
+Home → introduction → four services → audiences → relationship-led growth → five-stage approach → about → enquiry CTA. Navy, muted teal, white and neutral grey; consistent typography, borders, spacing and responsive layouts. All four service detail pages include potential situations, support, engagement start and availability qualifications. Legal drafts and inactive Insights are separate routes.
 
 Framework installation reference: https://nextjs.org/docs/app/getting-started/installation
