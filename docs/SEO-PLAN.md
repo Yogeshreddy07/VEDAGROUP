@@ -28,7 +28,7 @@ These observations suggest that the main challenge is entity ambiguity plus the 
 - Added unique branded titles, descriptions, canonical URLs, Open Graph URLs and Twitter cards across the six main routes and four service pages.
 - Added Organization and WebSite identity markup, page markup, service markup and hierarchical BreadcrumbList markup. The follow-up audit restored the layout graph after finding it had regressed to minimal Organization-only markup. Details come from existing public copy; no fictional address, founder, reviews or social profiles were added.
 - Added accessible service breadcrumbs with Home > Services > Service and preserved existing navigation and all service links.
-- Produced an XML sitemap of the 10 substantive pages. Empty Insights and the three legal drafts retain noindex and are excluded. Sitemap timestamps are omitted because there is no reliable editorial modification-date source. Arbitrary priorities and change frequencies were removed.
+- Produced an XML sitemap of the 11 substantive pages. Empty Insights and the three legal drafts retain noindex and are excluded. Sitemap timestamps are omitted because there is no reliable editorial modification-date source. Arbitrary priorities and change frequencies were removed.
 - Added a share image generated locally by Next.js and a favicon consistent with the existing temporary wordmark. Neither is represented as an approved corporate logo.
 - Added optional GOOGLE_SITE_VERIFICATION support. This does not verify an account until the actual token is configured and Google confirms ownership.
 - Reinforced the brand and service identity in the visible home-page introduction.
@@ -43,6 +43,7 @@ Each route has a distinct purpose. Titles already include the brand; description
 | /about | About Veda Group; company identity and approach |
 | /services | Veda Group services; international business development services |
 | /who-we-help | Veda Group support for exporters, manufacturers, institutions and businesses |
+| /industries | Sectors, geographic markets and engagement models |
 | /our-approach | Veda Group business development process |
 | /contact | Contact Veda Group; discuss an opportunity |
 | /services/international-market-entry | Market entry and international expansion |
@@ -89,7 +90,7 @@ After deployment, measure mobile PageSpeed Insights and Search Console Core Web 
 
 ## Verification commands
 
-Run npm test, npm run typecheck and npm run build. Start the production build on port 3848 with npm run start -- --port 3848, then run node scripts/qa-seo.mjs. The browser check covers all 10 sitemap pages, unique metadata, canonical/OG consistency, production crawl/index rules, parseable JSON-LD, draft exclusions, unknown-service 404, social image, and selected desktop/mobile accessibility and overflow checks. It sends no enquiries. Screenshots are stored in ignored test-results/. For a different local port use QA_URL; the QA expects the owner-confirmed canonical domain.
+Run npm test, npm run typecheck and npm run build. Start the production build on port 3848 with npm run start -- --port 3848, then run node scripts/qa-seo.mjs. The browser check covers all 11 sitemap pages, unique metadata, canonical/OG consistency, production crawl/index rules, parseable JSON-LD, draft exclusions, unknown-service 404, social image, and selected desktop/mobile accessibility and overflow checks. It sends no enquiries. Screenshots are stored in ignored test-results/. For a different local port use QA_URL; the QA expects the owner-confirmed canonical domain.
 
 ## Primary guidance
 

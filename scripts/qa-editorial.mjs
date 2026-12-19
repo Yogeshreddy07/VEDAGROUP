@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const slugs=['international-market-entry','international-representation','strategic-partnerships','growth-corporate-advisory'];
-const routes=['/','/about','/services','/who-we-help','/our-approach',...slugs.map(s=>'/services/'+s)];
+const routes=['/','/about','/services','/who-we-help','/industries','/our-approach',...slugs.map(s=>'/services/'+s)];
 const browser=await chromium.launch();
 const context=await browser.newContext();
 const page=await context.newPage();
@@ -26,7 +26,7 @@ for(const width of [1440,768,390]){
       assert.deepEqual(axe.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)})),[],`${width}: ${route}`);
     }
     await page.evaluate(()=>window.scrollTo(0,0));
-    if(['/','/about','/services','/who-we-help','/our-approach','/services/strategic-partnerships'].includes(route))await page.screenshot({path:`test-results/editorial/${route.replaceAll('/','-')||'home'}-${width}.png`,fullPage:true});
+    if(['/','/about','/services','/who-we-help','/industries','/our-approach','/services/strategic-partnerships'].includes(route))await page.screenshot({path:`test-results/editorial/${route.replaceAll('/','-')||'home'}-${width}.png`,fullPage:true});
   }
 }
 await page.getByRole('button',{name:'Menu',exact:true}).click();
@@ -38,4 +38,4 @@ await page.waitForURL('**/contact?service=strategic-partnerships');
 assert.equal(await page.locator('#service').inputValue(),'strategic-partnerships');
 assert.deepEqual(errors,[]);
 await browser.close();
-console.log('Passed: 9 routes, all images loaded, 3 responsive widths, desktop/mobile accessibility, service navigation and contact selection.');
+console.log('Passed: 10 routes, all images loaded, 3 responsive widths, desktop/mobile accessibility, service navigation and contact selection.');

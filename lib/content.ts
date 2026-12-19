@@ -12,6 +12,19 @@ export const audiences = [
  ['B2B & technology','For B2B and technology companies developing new customer channels. Explore commercial partnerships and relationships aligned with your growth objectives.'],
  ['Investors & business owners','For investors and owners exploring a commercial opportunity. Start with a focused conversation about your objectives and the connections that may be relevant.']
 ];
+export const industries = [
+ ['International Trade & Commerce','Importers, exporters, trading companies, distributors, suppliers and businesses involved in cross-border commerce.'],
+ ['Healthcare & Life Sciences','Healthcare organisations, medical businesses, healthcare suppliers and related commercial enterprises.'],
+ ['Real Estate & Property','Property developers, real estate businesses and property-related organisations requiring general commercial research or business development support.'],
+ ['Education & Training','Educational institutions, training providers and international education businesses.'],
+ ['Technology & Professional Services','Technology companies, professional service providers and other businesses pursuing international growth.']
+];
+export const markets = ['United Kingdom','United Arab Emirates','India'];
+export const engagementModels = [
+ ['Project-based','Defined research, market-entry or business development assignments.'],
+ ['Ongoing retainer','Continuing representation and outsourced business development support.'],
+ ['Agreed outcome-based fees','Performance-linked commercial fees where suitable and legally permissible.']
+];
 export const stages = [
  ['Understand','Learn about your organisation, its goals and the market opportunity.'],
  ['Assess','Discuss potential routes, relevant constraints and whether there is a suitable fit.'],
@@ -19,7 +32,7 @@ export const stages = [
  ['Connect','Where appropriate, support introductions and commercial relationship development.'],
  ['Progress','Coordinate agreed follow-up and review progress together.']
 ];
-export const pages = [ '/','/about','/services',...services.map(s=>'/services/'+s.slug),'/who-we-help','/our-approach','/contact','/privacy','/cookies','/terms'];
+export const pages = [ '/','/about','/services',...services.map(s=>'/services/'+s.slug),'/who-we-help','/industries','/our-approach','/contact','/privacy','/cookies','/terms'];
 
 // Only substantive published pages belong in search; legal drafts and empty Insights, Careers and Events are excluded.
 export const searchPages = pages.filter(path => !['/privacy', '/cookies', '/terms', '/insights', '/careers', '/events'].includes(path));
