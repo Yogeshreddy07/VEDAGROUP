@@ -19,6 +19,15 @@ export const industries = [
  ['Education & Training','Educational institutions, training providers and international education businesses.'],
  ['Technology & Professional Services','Technology companies, professional service providers and other businesses pursuing international growth.']
 ];
+export const faqs: [string, string][] = [
+  ['What does Veda Group do?', 'Veda Group is an international business development firm. We help businesses and institutions explore new markets, develop commercial relationships and pursue cross-border opportunities, from early market research through to introductions and follow-up.'],
+  ['Which markets do you work across?', 'Our work centres on the United Kingdom, the United Arab Emirates and India, supporting organisations moving between these markets as well as those exploring them for the first time.'],
+  ['Who do you typically work with?', 'Established businesses planning international expansion, exporters and manufacturers, international organisations exploring India, universities and education providers, B2B and technology companies, and investors or business owners assessing a commercial opportunity.'],
+  ['Can you represent us in a new market without us building a local team?', 'Yes. Through market representation and outsourced business development, we can act as your local commercial presence within an agreed mandate, identifying prospective customers and partners and coordinating meetings and follow-up.'],
+  ['How are engagements structured?', 'Engagements are project-based for defined assignments, on an ongoing retainer for continuing representation, or on agreed outcome-based fees where suitable and legally permissible. The right model is agreed once we understand your objectives.'],
+  ['Do you provide legal, tax or corporate finance advice?', 'No. Veda Group does not provide corporate finance, valuation, legal or tax advice. Where that expertise is needed, we coordinate with appropriately qualified and, where required, authorised professionals.'],
+  ['How do we get started?', 'Start with a conversation. We learn about your organisation and goals, discuss potential routes and whether there is a suitable fit, then agree a practical scope and the next steps.'],
+];
 export const markets = ['United Kingdom','United Arab Emirates','India'];
 export const engagementModels = [
  ['Project-based','Defined research, market-entry or business development assignments.'],

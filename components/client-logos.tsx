@@ -21,6 +21,6 @@ function Track({ hidden }: { hidden?: boolean }) {
 }
 
 export function ClientLogos() {
-  return <section className="clients" aria-labelledby="clients-title"><div className="container clients-head"><p className="eyebrow" id="clients-title"><span className="dot"/> OUR CLIENTS</p></div>
+  return <section className="clients" aria-labelledby="clients-title"><div className="container clients-head"><p className="eyebrow" id="clients-title">OUR CLIENTS</p></div>
     <div className="client-marquee"><div className="client-rail"><Track/><Track hidden/></div></div></section>;
 }

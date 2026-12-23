@@ -11,7 +11,7 @@ export function Header(){
  useEffect(()=>{closeAll();},[path]);
  useEffect(()=>{function key(e:KeyboardEvent){if(e.key==='Escape'){const wasOpen=details.current?.open;if(!wasOpen&&button.current?.getAttribute('aria-expanded')!=='true')return;closeAll();(wasOpen?details.current?.querySelector('summary'):button.current)?.focus();}}
   function outside(e:PointerEvent){if(details.current?.open&&!details.current.contains(e.target as Node)&&!button.current?.contains(e.target as Node)&&window.matchMedia('(min-width:981px)').matches)details.current.open=false;}
-  function scroll(){setScrolled(window.scrollY>8);}
+  function scroll(){setScrolled(window.scrollY>24);}
   const mq=window.matchMedia('(min-width:981px)'); function resize(){if(mq.matches)setOpen(false);}
   scroll(); document.addEventListener('keydown',key); document.addEventListener('pointerdown',outside); window.addEventListener('scroll',scroll,{passive:true}); mq.addEventListener('change',resize);
   return()=>{document.removeEventListener('keydown',key);document.removeEventListener('pointerdown',outside);window.removeEventListener('scroll',scroll);mq.removeEventListener('change',resize);};},[]);
@@ -19,7 +19,10 @@ export function Header(){
  const navClick=(e:React.MouseEvent)=>{if((e.target as HTMLElement).closest('a'))closeAll();};
  const homeClick=(e:React.MouseEvent)=>{closeAll();if(path!=='/'||e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0)return;e.preventDefault();window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
  const inServices=path.startsWith('/services');
- return <header className={'header'+(scrolled?' is-scrolled':'')+(open?' is-open':'')} ref={ref}><div className="container header-inner">
+ const [darkTop,setDarkTop]=useState(false);
+ useEffect(()=>{setDarkTop(!!document.querySelector('[data-header-overlay]'));},[path]);
+ const overlay=(path==='/'||darkTop)&&!scrolled&&!open;
+ return <header className={'header'+(scrolled?' is-scrolled':'')+(open?' is-open':'')+(overlay?' is-overlay':'')} ref={ref}><div className="container header-inner">
   <Link href="/" className="wordmark" aria-label="Veda Group home" onClick={homeClick}>VEDA<span>GROUP</span><small>INTERNATIONAL BUSINESS DEVELOPMENT</small></Link>
   <button ref={button} className="menu-button" aria-expanded={open} aria-controls="main-nav" onClick={()=>setOpen(!open)}><span className="menu-label">{open?'Close':'Menu'}</span><span className="burger" aria-hidden="true"><i/><i/><i/></span></button>
   <nav id="main-nav" className={open?'navigation is-open':'navigation'} aria-label="Main navigation" onClick={navClick}>
