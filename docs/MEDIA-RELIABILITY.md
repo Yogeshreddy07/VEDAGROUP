@@ -1,4 +1,4 @@
-# Media reliability fixes — 23 December 2026
+# Media reliability fixes â€” 23 December 2026
 
 The mobile failures came from missing image previews and error recovery, pre-hydration CSS that hid image sections, six competing audience image downloads, and silent video playback failures. Mobile width also forced the compressed 576p source regardless of available bandwidth.
 
@@ -15,6 +15,7 @@ Validation:
 - `node scripts/qa-media.mjs` passes fast mobile, throttled 3G (750 kbps, 300 ms latency, 4x CPU), 2G policy, blocked media, blocked application JavaScript, JavaScript disabled, autoplay denial, and byte-range response checks. Video currentTime advances for both HD and 3G playback.
 - On a fresh 3G navigation, document parsing and resource delivery still take time; the loader deadline runs from script execution, not the start of the network request. No claim of instant loading is made.
 - Production host returned HTTP 206 and correct Content-Range for the existing video and photo. Both MP4s already contain front-loaded moov metadata.
+- Verified every rendered main-content image loads across 13 pages at desktop width, with no runtime errors.
 - Browser results and screenshots are saved locally under `outputs/media-qa/`.
 
 Regenerate previews after changing photos: `node scripts/generate-image-previews.mjs`.
