@@ -15,6 +15,7 @@ import './globals.css';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/shared';
 import { Motion } from '@/components/motion';
-import { motionScript } from '@/lib/motion-script';
+import { loaderScript } from '@/lib/loading-script';
+import { PageLoader } from '@/components/page-loader';
 export const metadata: Metadata = {...pageMetadata('/', 'Veda Group', 'Veda Group helps businesses and institutions explore international markets, develop commercial relationships and pursue cross-border opportunities.'), alternates:undefined, metadataBase:new URL(siteUrl), verification:process.env.GOOGLE_SITE_VERIFICATION ? {google:process.env.GOOGLE_SITE_VERIFICATION} : undefined};
-export default function Layout({children}:{children:React.ReactNode}){return <html lang="en-GB" data-scroll-behavior="smooth" suppressHydrationWarning><body className={manrope.variable}><script dangerouslySetInnerHTML={{__html:motionScript}}/><Motion/><StructuredData data={websiteSchema()}/><a className="skip-link" href="#main">Skip to content</a><Header/><main id="main">{children}</main><Footer/></body></html>}
+export default function Layout({children}:{children:React.ReactNode}){return <html lang="en-GB" data-scroll-behavior="smooth" suppressHydrationWarning><body className={manrope.variable}><script dangerouslySetInnerHTML={{__html:loaderScript}}/><PageLoader/><Motion/><StructuredData data={websiteSchema()}/><a className="skip-link" href="#main">Skip to content</a><Header/><main id="main">{children}</main><Footer/></body></html>}

@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
-import Image from 'next/image';
+import Image from '@/components/resilient-image';
 import Link from 'next/link';
 
 // Cinematic call to action: the image panel opens from an inset frame to full width as it scrolls into view.

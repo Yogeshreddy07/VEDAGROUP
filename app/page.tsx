@@ -3,7 +3,7 @@ import { pageMetadata, pageSchema, siteDescription } from '@/lib/seo';
 import { StructuredData } from '@/components/structured-data';
 import { editorialImages } from '@/lib/imagery';
 import Link from 'next/link';
-import Image from 'next/image';
+import Image from '@/components/resilient-image';
 import { CTA, ServiceList, EditorialImage } from '@/components/shared';
 import { faqs } from '@/lib/content';
 import { AudienceShowcase } from '@/components/audience-showcase';
@@ -19,6 +19,6 @@ export default function Home(){preload('/videos/tower-bridge-poster-1080.jpg',{a
  <section className="section pale"><div className="container"><div className="section-heading"><div><p className="eyebrow">WHAT WE DO</p><h2>Support for your<br/>next chapter.</h2></div><div><p>From exploring a market to developing a partnership,<br className="desktop"/> our services centre on practical progress.</p><Link className="text-link" href="/services">View all services <span>↗</span></Link></div></div><ServiceList/></div></section>
  <AudienceShowcase/>
  <section className="approach-home"><ApproachJourney/></section>
- <section className="relationship"><div className="relationship-image"><Image src="/images/london.jpg" alt="London skyline and the River Thames" fill quality={90} sizes="(max-width:800px) 150vw, 60vw"/></div><div className="relationship-copy"><p className="eyebrow">RELATIONSHIPS MOVE BUSINESS FORWARD</p><h2>A wider perspective.<br/>A considered next step.</h2><p>Trust, clear communication and local understanding matter when business crosses borders.</p><p>We bring a relationship-led approach, with practical coordination to help move an initial discussion towards a defined next step.</p><Link className="text-link" href="/about">Get to know Veda Group <span>↗</span></Link></div></section>
+ <section className="relationship"><div className="relationship-image"><Image src="/images/london.jpg" alt="London skyline and the River Thames" fill quality={75} sizes="(max-width:800px) 100vw, 50vw"/></div><div className="relationship-copy"><p className="eyebrow">RELATIONSHIPS MOVE BUSINESS FORWARD</p><h2>A wider perspective.<br/>A considered next step.</h2><p>Trust, clear communication and local understanding matter when business crosses borders.</p><p>We bring a relationship-led approach, with practical coordination to help move an initial discussion towards a defined next step.</p><Link className="text-link" href="/about">Get to know Veda Group <span>↗</span></Link></div></section>
  <section className="section about-strip pale"><div className="container split about-editorial"><div><p className="eyebrow">ABOUT VEDA GROUP</p><EditorialImage image={editorialImages.understanding} className="about-strip-image"/></div><div><h2>Business development.<br/>Built on understanding.</h2><p>Veda Group is an international business development firm focused on helping organisations explore markets, develop commercial relationships and pursue opportunities across borders.</p><Link className="text-link" href="/about">More about us <span>↗</span></Link></div></div></section> <section className="section faq-section" id="faqs"><div className="container"><FAQ/></div></section><CTA/>
  </>}

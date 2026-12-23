@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
+import Image from '@/components/resilient-image';
 import Link from 'next/link';
 import { audiences } from '@/lib/content';
 
@@ -16,6 +16,8 @@ const CYCLE = 5200;
 
 export function AudienceShowcase() {
   const [active, setActive] = useState(0);
+  const [displayed, setDisplayed] = useState(0);
+  const [requested, setRequested] = useState([0]);
   const [inView, setInView] = useState(false);
   const [loaded, setLoaded] = useState<boolean[]>(() => images.map(() => false));
   const [paused, setPaused] = useState(false);
@@ -44,6 +46,16 @@ export function AudienceShowcase() {
     return () => clearTimeout(t);
   }, [auto, active, loaded]);
 
+  // Keep the previous photo until the selected one is decoded, and avoid six
+  // simultaneous image downloads competing with the first screen on mobile.
+  useEffect(() => {
+    setRequested(previous => {
+      const wanted = [active, ...(canAuto && inView ? [(active + 1) % images.length] : [])];
+      return wanted.every(i => previous.includes(i)) ? previous : [...new Set([...previous, ...wanted])];
+    });
+    if (loaded[active]) setDisplayed(active);
+  }, [active, canAuto, inView, loaded]);
+
   // Gentle parallax drift on the background photo.
   useEffect(() => {
     const el = root.current;
@@ -66,8 +78,8 @@ export function AudienceShowcase() {
     <section ref={root} className={'aud' + (auto ? ' is-auto' : '')} aria-labelledby="aud-heading" style={{ ['--cycle' as string]: CYCLE + 'ms' }}>
       <div className="aud-bg" aria-hidden="true">
         {images.map((src, i) => (
-          <div key={src} className={'aud-frame' + (i === active ? ' is-active' : '')}>
-            <Image src={src} alt="" fill quality={75} sizes="100vw" onLoad={() => setLoaded(l => (l[i] ? l : l.map((v, j) => (j === i ? true : v))))} />
+          <div key={src} className={'aud-frame' + (i === displayed ? ' is-active' : '')}>
+            {requested.includes(i) && <Image src={src} alt="" fill quality={75} sizes="100vw" onLoad={() => setLoaded(l => (l[i] ? l : l.map((v, j) => (j === i ? true : v))))} />}
           </div>
         ))}
         <span className="aud-veil" />

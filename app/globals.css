@@ -824,3 +824,16 @@ html.motion .cta2-inner>*:not([data-revealed=done]){transition:opacity .9s var(-
 .nf{background:#0d1c2c url(/videos/tower-bridge-poster-1080.jpg) center/cover no-repeat}
 /* Image frames show brand navy, never white, while photos stream in */
 .svc-panel,.aud-frame,.cta2-media,.relationship-image{background-color:#10243a}
+
+/* A bounded first-screen loader, with photo previews available in the initial HTML. */
+.page-loader{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#0d1c2c;color:white;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility .35s}
+html.booting .page-loader{opacity:1;visibility:visible;pointer-events:auto}
+.loader-mark{text-align:center;padding:24px}.loader-wordmark{font-size:clamp(25px,5vw,38px);font-weight:700;letter-spacing:.16em}.loader-wordmark span{font-weight:400}.loader-mark p{font-size:8px;letter-spacing:.16em;color:#a7d3cd;margin-top:10px}
+.loader-dots{display:flex;justify-content:center;gap:9px;margin-top:32px}.loader-dots i{width:5px;height:5px;border-radius:50%;background:#a7d3cd;animation:loader-pulse 1.2s ease-in-out infinite}.loader-dots i:nth-child(2){animation-delay:.16s}.loader-dots i:nth-child(3){animation-delay:.32s}
+@keyframes loader-pulse{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+.hero-play{position:absolute;bottom:16px;right:20px;z-index:2;background:rgba(13,28,44,.8);border:1px solid #a7d3cd;color:#fff;padding:10px 14px;font-size:11px;cursor:pointer}
+/* Photos remain visible even if scroll enhancement starts late or fails. */
+html.motion :is(.relationship-image,.about-strip-image,.intro-image){clip-path:none!important}
+@media(prefers-reduced-motion:reduce){.loader-dots i{animation:none}.page-loader{transition:none}}
+
+.header.is-scrolled{background:#fff}

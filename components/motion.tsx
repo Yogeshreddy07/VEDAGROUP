@@ -1,7 +1,7 @@
 'use client';
 import { useEffect } from 'react';
-// Scroll-reveal, parallax and tap ripples. Pure progressive enhancement:
-// the pre-paint script in layout.tsx adds `html.motion`; without it nothing is hidden.
+// Scroll tracking, parallax and tap ripples. Server-rendered content stays visible:
+// never add a pre-paint class that hides photos while JavaScript downloads.
 // Keep REVEAL/IMAGE in sync with the `html.motion :is(...)` lists in globals.css.
 const REVEAL=['.split>*','.section-heading>*','.service-grid>*','.svc-panel','.service-cta-row','.process>li','.values>*','.audience-grid>*','.audience-list>a','.aud-intro>*','.faq-intro','.clean-list>li','.sector-list>li','.market-list>li','.model-grid>*','.service-detail>div>:not(ul)','.engagement','.scope-note','.cta2-inner>*','.relationship-copy>*','.clients-head>*','.client-marquee','.contact-aside>*','.contact-grid>form','.empty-state','.legal>*','.ft-top>*','.ft-bottom'].join(',');
 const IMAGE='.relationship-image,.about-strip-image,.intro-image';
@@ -9,7 +9,7 @@ const PARALLAX='.hero-visual,.relationship-image';
 const RIPPLE='.button,.service-card,.audience-list a,.mega-item,.menu-button';
 export function Motion(){
  useEffect(()=>{
-  const root=document.documentElement; if(!root.classList.contains('motion'))return;
+  const root=document.documentElement; if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   (window as unknown as {__vgMotion:boolean}).__vgMotion=true;
   const timers=new Set<number>();
   const later=(fn:()=>void,ms:number)=>{const t=window.setTimeout(()=>{timers.delete(t);fn();},ms);timers.add(t);};
