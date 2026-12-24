@@ -14,7 +14,7 @@ export const audiences = [
 ];
 export const industries = [
  ['International Trade & Commerce','Importers, exporters, trading companies, distributors, suppliers and businesses involved in cross-border commerce.'],
- ['Healthcare & Life Sciences','Healthcare organisations, medical businesses, healthcare suppliers and related commercial enterprises.'],
+ ['Manufacturing & Industrial','Manufacturers, industrial suppliers and production businesses exploring export markets, distribution partnerships and international commercial opportunities.'],
  ['Real Estate & Property','Property developers, real estate businesses and property-related organisations requiring general commercial research or business development support.'],
  ['Education & Training','Educational institutions, training providers and international education businesses.'],
  ['Technology & Professional Services','Technology companies, professional service providers and other businesses pursuing international growth.']

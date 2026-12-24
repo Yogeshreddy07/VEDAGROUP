@@ -26,7 +26,7 @@ export function Select({id,name,labelId,options,defaultValue='',describedBy,inva
  function search(char:string,isOpen:boolean){const now=Date.now(); typed.current={text:(now-typed.current.time>600?'':typed.current.text)+char.toLowerCase(),time:now}; const from=isOpen?active:selectedIndex; const order=[...options.keys()].map(i=>(i+from+(typed.current.text.length===1?1:0))%options.length); const match=order.find(i=>options[i].label.toLowerCase().startsWith(typed.current.text)); if(match===undefined)return; isOpen?setActive(match):setValue(options[match].value);}
  return <div className={'select'+(open?' is-open':'')+(up?' is-up':'')} ref={root}>
   <input type="hidden" id={id} name={name} value={value}/>
-  <button ref={trigger} type="button" role="combobox" className={'select-trigger'+(value?'':' is-placeholder')} aria-haspopup="listbox" aria-expanded={open} aria-controls={uid+'-list'} aria-labelledby={labelId} aria-activedescendant={open?uid+'-'+active:undefined} aria-describedby={describedBy} aria-invalid={invalid||undefined} onClick={()=>open?setOpen(false):show()} onKeyDown={key}>
+  <button id={id+'-trigger'} ref={trigger} type="button" role="combobox" className={'select-trigger'+(value?'':' is-placeholder')} aria-haspopup="listbox" aria-expanded={open} aria-controls={uid+'-list'} aria-labelledby={labelId} aria-activedescendant={open?uid+'-'+active:undefined} aria-describedby={describedBy} aria-invalid={invalid||undefined} onClick={()=>open?setOpen(false):show()} onKeyDown={key}>
    <span className="select-value">{current.label}</span>
    <svg className="select-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5 6 8.5l4-4" fill="none" stroke="currentColor" strokeWidth="1.5"/></svg>
   </button>

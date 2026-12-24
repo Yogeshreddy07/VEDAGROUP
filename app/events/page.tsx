@@ -1,6 +1,20 @@
 import Link from 'next/link';
+import Image from '@/components/resilient-image';
 import { pageMetadata } from '@/lib/seo';
-import { editorialImages } from '@/lib/imagery';
-import { PageHero } from '@/components/shared';
-export const metadata=pageMetadata('/events', "Events", "Veda Group events are coming soon.", false);
-export default function Events(){return <><PageHero path="/events" image={editorialImages.events} label="Events" title="Bringing people and opportunities together." description="Our events will create space for organisations, partners and specialists to meet, exchange perspectives and explore opportunities across borders."/><section className="section"><div className="container article-copy"><div className="split split-heading"><div><p className="eyebrow">WHAT TO EXPECT</p><h2>Conversations that<br/>open doors.</h2></div><div><p>Opportunity often starts with the right conversation. Our events are intended to bring together people with a shared interest in international growth, in a considered and relevant setting.</p><p>Formats and locations will be confirmed as each event is scheduled.</p></div></div><div className="values">{[['Market briefings','Focused sessions on international markets and the practical considerations of entering them.'],['Roundtables','Smaller discussions where organisations can share experience and explore common questions.'],['Relationship building','Opportunities to meet potential partners and relevant contacts in a professional setting.']].map(([t,d])=><div key={t}><h3>{t}</h3><p>{d}</p></div>)}</div></div></section><section className="section pale"><div className="container"><div className="empty-state"><p className="eyebrow">COMING SOON</p><h2>There are no upcoming events at the moment.</h2><p>Upcoming events will be announced here when scheduled. If you would like to hear about future events, please <Link href="/contact">get in touch</Link>.</p></div></div></section></>}
+import { InnerPage, PageIntro, Arrow } from '@/components/inner-page';
+import { EventFormats } from '@/components/event-formats';
+import s from '@/components/inner-pages.module.css';
+
+const description='Veda Group events bring people together around international business. Explore our planned formats and enquire about the developing programme.';
+export const metadata=pageMetadata('/events','Events',description,false);
+
+export default function Events(){
+  return <InnerPage path="/events" name="Events" description={description}>
+    <PageIntro name="Events" title="Conversations, with purpose.">Meet people with a shared interest in international business. Exchange ideas, explore a market and make a relevant connection.</PageIntro>
+    <section className={`container ${s.eventFeature} ${s.opening}`} aria-labelledby="calendar-title">
+      <div className={s.eventPhoto}><Image src="/images/editorial/events-networking.webp" alt="Business delegates exchanging ideas at a professional reception" fill preload sizes="(max-width:700px) 100vw, 60vw"/></div>
+      <div className={s.eventStatus}><h2 id="calendar-title">The programme<br/>is taking shape.</h2><p>No events are scheduled yet. We will share dates and locations here as they are confirmed.</p><Link className={s.textLink} href="/contact">Enquire about events<Arrow/></Link></div>
+    </section>
+    <EventFormats/>
+  </InnerPage>;
+}

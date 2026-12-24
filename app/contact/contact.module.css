@@ -1,0 +1,42 @@
+.layout{display:grid;grid-template-columns:.82fr 1.5fr;gap:64px;align-items:start;padding-bottom:72px}
+.context{background:#071e31;color:white;min-width:0;grid-column:1;grid-row:1}
+.photo{position:relative;aspect-ratio:1.2;overflow:hidden;background:#d9e3e7}
+.photo img{object-fit:cover;object-position:34% center}
+.contextCopy{padding:34px}
+.contextCopy h2{font-size:28px;font-weight:700;line-height:1.25;color:white;letter-spacing:-.035em;margin:0 0 20px}
+.contextCopy p{font-size:15px;line-height:1.85;color:#c7d3dc;margin:0 0 27px}
+.markets{display:flex;flex-direction:column;gap:9px;font-size:14px;color:white;list-style:none;margin:0;padding:0}
+.formShell{background:#f1f5f7;padding:36px 38px;min-width:0;grid-column:2;grid-row:1}
+.formShell :global(.enquiry-group){border:0;padding:0;margin:0;min-width:0}
+.formShell :global(.enquiry-group)+:global(.enquiry-group){margin-top:32px}
+.formShell :global(.enquiry-group legend){float:left;width:100%;padding:0;margin:0 0 22px;font-size:23px;font-weight:700;line-height:1.3;letter-spacing:-.025em;color:#10243a}
+.formShell :global(.form-grid){clear:both;gap:22px 20px}
+.formShell :global(.field){font-size:14px;font-weight:600;gap:9px;min-width:0;color:#10243a}
+.formShell :global(.field input),.formShell :global(.field textarea),.formShell :global(.select-trigger),.formShell :global(.country-trigger){border-color:#c0cdd5;border-radius:2px;font-size:16px;font-weight:400;background:#fff;color:#10243a;min-height:49px;box-shadow:none;transition:border-color .2s,background .2s}
+.formShell :global(.field input:hover),.formShell :global(.field textarea:hover),.formShell :global(.select-trigger:hover),.formShell :global(.country-trigger:hover){border-color:#718d9c}
+.formShell :global(.field input:focus-visible),.formShell :global(.field textarea:focus-visible){outline:2px solid #226e71;outline-offset:2px;background:#fff}
+.formShell :global(.field input[aria-invalid=true]),.formShell :global(.field textarea[aria-invalid=true]),.formShell :global(.select-trigger[aria-invalid=true]),.formShell :global(.country-trigger[aria-invalid=true]){border-color:#a02e32}
+.formShell :global(.field textarea){min-height:145px;line-height:1.75;resize:vertical;padding:13px 15px}
+.formShell :global(.field input)::placeholder,.formShell :global(.field textarea)::placeholder{color:#647583;opacity:1}
+.formShell :global(.phone-input-row){gap:7px}
+.formShell :global(.country-trigger){padding-inline:9px;gap:6px}
+.formShell :global(.country-iso){display:none}
+.formShell :global(.country-panel .country-iso){display:inline-flex}
+.formShell :global(.phone-hint),.formShell :global(.form-footnote){font-size:12px;font-weight:400;line-height:1.75;color:#526575;margin:0}
+.formShell :global(.select-trigger){padding:12px 14px}
+.formShell :global(.select-value){line-height:1.55}
+.formShell :global(.select-list){max-height:340px}
+.formShell :global(.checkbox){font-size:12px;line-height:1.8;margin:23px 0 24px;gap:11px;color:#4c5d6d}
+.formShell :global(.checkbox input){accent-color:#10243a;margin-top:3px;width:17px;height:17px}
+.formShell :global(.button){font-family:inherit;font-size:14px;min-height:50px;padding:13px 24px;background:#10243a;border:1px solid #10243a;border-radius:2px}
+.formShell :global(.button:hover){background:#226e71;border-color:#226e71}
+.formShell :global(.button:disabled){opacity:.65;cursor:wait}
+.formShell :global(.submit-row){display:flex;gap:20px;align-items:center;justify-content:space-between}
+.formShell :global(.submit-row .form-footnote){max-width:210px}
+.formShell :global(.status){font-size:13px;line-height:1.75;background:white;padding:18px 20px;margin:0 0 26px;color:#4c5d6d;border-radius:2px}
+.formShell :global(.status.error){background:#fff0f0;color:#8c2429}
+.formShell :global(.field-error){font-size:12px;font-weight:400;color:#a02e32;line-height:1.6}
+@media(max-width:1100px){.layout{grid-template-columns:.8fr 1.5fr;gap:35px}.contextCopy{padding:27px}.contextCopy h2{font-size:25px}.formShell{padding:30px 27px}.formShell :global(.form-grid){gap:20px 16px}}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:30px}.context{display:grid;grid-template-columns:1fr 1fr;grid-column:1;grid-row:2}.photo{aspect-ratio:auto;min-height:280px}.contextCopy{padding:30px}.formShell{padding:32px;grid-column:1;grid-row:1}.markets{font-size:13px}.contextCopy p{margin-bottom:20px}}
+@media(max-width:520px){.layout{padding-bottom:44px;gap:26px}.context{grid-template-columns:1fr}.photo{aspect-ratio:1.75;min-height:0}.contextCopy{padding:26px}.contextCopy h2{font-size:25px}.contextCopy p{font-size:14px;margin-bottom:20px}.markets{flex-direction:row;flex-wrap:wrap;gap:8px 18px;font-size:12px}.formShell{padding:27px 22px}.formShell :global(.form-grid){grid-template-columns:1fr;gap:20px}.formShell :global(.enquiry-group legend){font-size:22px;margin-bottom:20px}.formShell :global(.enquiry-group)+:global(.enquiry-group){margin-top:29px}.formShell :global(.field){font-size:13px}.formShell :global(.field input),.formShell :global(.field textarea),.formShell :global(.select-trigger),.formShell :global(.country-trigger){font-size:16px}.formShell :global(.field textarea){min-height:150px}.formShell :global(.submit-row){align-items:flex-start;flex-direction:column;gap:16px}.formShell :global(.submit-row .form-footnote){max-width:none}.formShell :global(.button){width:100%}}
+@media(prefers-reduced-motion:reduce){.formShell *{transition:none!important}}

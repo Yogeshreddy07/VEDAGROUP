@@ -720,7 +720,7 @@ html.motion :is(.aud-intro>*,.faq-intro,.ft-top>*,.ft-bottom):not([data-revealed
 .ft-giant{display:flex;justify-content:center;margin:clamp(48px,7vw,96px) 0 clamp(-36px,-2vw,-12px);font-size:clamp(64px,15.6vw,300px);font-weight:700;letter-spacing:-.045em;line-height:.82;white-space:nowrap;user-select:none;pointer-events:none;--fp:1}
 .ft-giant span{display:inline-block;background:linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.03) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;--lp:clamp(0,calc(var(--fp) * 1.7 - var(--i) * .07),1);transform:translate3d(0,calc((1 - var(--lp)) * 70%),0);opacity:calc(.15 + .85 * var(--lp))}
 .ft-bottom{position:relative;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:26px 0 30px;border-top:1px solid rgba(255,255,255,.1)}
-.ft-markets{margin:0;font-size:12px;letter-spacing:.08em;color:#8fa0ad;white-space:pre}
+.ft-markets{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0;font-size:12px;letter-spacing:.08em;color:#8fa0ad}
 .ft-legal{display:flex;align-items:center;gap:26px;font-size:12.5px;color:#8fa0ad}
 .ft-legal a{transition:color .3s}
 .ft-legal a:hover{color:#fff}

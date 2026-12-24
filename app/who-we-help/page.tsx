@@ -1,6 +1,34 @@
-import { pageMetadata } from '@/lib/seo';
-import { editorialImages } from '@/lib/imagery';
-import { PageHero, CTA } from '@/components/shared';
-import { audiences } from '@/lib/content';
-export const metadata=pageMetadata('/who-we-help', "Who We Help", "Veda Group supports businesses, exporters, manufacturers, technology companies and institutions exploring international markets and commercial partnerships.", true);
-export default function Audiences(){return <><PageHero path="/who-we-help" image={editorialImages.audiences} label="Who We Help" title="Where ambition meets possibility." description="We welcome conversations with organisations exploring new markets, commercial relationships and international opportunities."/><section className="section"><div className="container"><div className="audience-grid">{audiences.map(([t,d],i)=><article className="audience-card" key={t}><span className="index">0{i+1}</span><h2>{t}</h2><p>{d}</p></article>)}</div><p className="scope-note">These are audience categories, rather than a promise of availability or specialist expertise in every sector. We assess the suitability of each enquiry before agreeing an engagement.</p></div></section><CTA/></>}
+﻿import localFont from 'next/font/local';
+import { pageMetadata, pageSchema } from '@/lib/seo';
+import { StructuredData } from '@/components/structured-data';
+import { CtaBand } from '@/components/cta-band';
+import { AudienceExplorer } from '@/components/audience-explorer';
+import styles from './audiences.module.css';
+
+const openSans = localFont({
+  src: [
+    { path: '../../node_modules/@fontsource/open-sans/files/open-sans-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: '../../node_modules/@fontsource/open-sans/files/open-sans-latin-600-normal.woff2', weight: '600', style: 'normal' },
+    { path: '../../node_modules/@fontsource/open-sans/files/open-sans-latin-700-normal.woff2', weight: '700', style: 'normal' },
+  ],
+  variable: '--font-audience', display: 'swap', adjustFontFallback: 'Arial',
+});
+const description = 'Veda Group supports businesses, exporters, manufacturers, technology companies and institutions exploring international markets and commercial partnerships.';
+export const metadata = pageMetadata('/who-we-help', 'Who We Help', description, true);
+
+export default function Audiences() {
+  return <div className={`${styles.page} ${openSans.variable}`}>
+    <StructuredData data={pageSchema('/who-we-help', 'Who We Help', description)}/>
+    <section className={styles.hero} aria-labelledby="audience-title">
+      <div className="container">
+        <p className={styles.pageName}>Who we help</p>
+        <div className={styles.heroLayout}>
+          <h1 id="audience-title">For organisations<br/>looking beyond borders.</h1>
+          <p className={styles.heroLead}>From an established exporter to a university exploring a new partnership, the starting point is your organisation and its goals.</p>
+        </div>
+      </div>
+    </section>
+    <div className={styles.audienceSection}><AudienceExplorer/></div>
+    <CtaBand/>
+  </div>;
+}

@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { LOADER_READY_KEY } from '@/lib/loading-script';
 
 export function LoaderMark() {
-  return <div className="loader-mark" role="status" aria-label="Loading Veda Group"><div className="loader-wordmark">VEDA <span>GROUP</span></div><p>INTERNATIONAL BUSINESS DEVELOPMENT</p><div className="loader-dots" aria-hidden="true"><i/><i/><i/></div></div>;
+  return <div className="loader-mark" role="status" aria-label="Loading Veda Group"><div className="loader-wordmark">VEDA <span>GROUP</span></div><p>INTERNATIONAL BUSINESS DEVELOPMENT</p></div>;
 }
 
 export function PageLoader() {

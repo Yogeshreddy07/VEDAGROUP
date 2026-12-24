@@ -1,11 +1,15 @@
 import { pageMetadata } from '@/lib/seo';
-import { editorialImages } from '@/lib/imagery';
-import Link from 'next/link';
-import Image from 'next/image';
-import { PageHero, CTA } from '@/components/shared';
-import { engagementModels, industries, markets } from '@/lib/content';
-export const metadata=pageMetadata('/industries', "Industries & Sector Focus", "Veda Group supports international trade, healthcare, real estate, education, technology and professional services businesses across the UK, UAE and India.", true);
-export default function Industries(){return <><PageHero path="/industries" image={editorialImages.industries} label="Industries" title="Industries & Sector Focus" description="We apply our business development and commercial support capabilities across selected industries."/>
- <section className="section"><div className="container split sectors"><div className="sectors-intro"><p className="eyebrow">SECTORS WE SERVE</p><h2>Selected industries.<br/>Connected support.</h2><p>Our sectors describe the markets we serve; our service divisions describe the work we deliver.</p><Link className="text-link" href="/services">Explore our services <span>→</span></Link></div><ul className="sector-list">{industries.map(([title,description])=><li key={title}><h3>{title}</h3><p>{description}</p></li>)}</ul></div></section>
- <section className="relationship"><div className="relationship-image"><Image src={editorialImages.perspective.src} alt={editorialImages.perspective.alt} fill quality={90} sizes="(max-width:800px) 150vw, 60vw"/></div><div className="relationship-copy"><p className="eyebrow">GEOGRAPHIC MARKETS</p><h2 className="sr-only">Geographic Markets</h2><ul className="market-list">{markets.map(market=><li key={market}>{market}</li>)}</ul><p>We support cross-border opportunities connecting these markets and may work with local associates, channel partners and specialist providers where appropriate.</p></div></section>
- <section className="section pale"><div className="container"><div className="section-heading"><div><p className="eyebrow">HOW WE WORK TOGETHER</p><h2>Our Client<br/>Engagement Model</h2></div></div><div className="model-grid">{engagementModels.map(([title,description])=><div key={title}><h3>{title}</h3><p>{description}</p></div>)}</div></div></section><CTA/></>}
+import { InnerPage, PageIntro } from '@/components/inner-page';
+import { IndustryGallery } from '@/components/industry-gallery';
+import s from '@/components/inner-pages.module.css';
+
+const description='International business development for manufacturing, trade, property, education, technology and professional services across the UK, UAE and India.';
+export const metadata=pageMetadata('/industries','Industries',description,true);
+
+export default function Industries(){
+  return <InnerPage path="/industries" name="Industries" description={description}>
+    <PageIntro name="Industries" title="Sector knowledge. Wider possibilities.">We bring market understanding and commercial relationships to the industries we serve. Select your sector to see where we can help.</PageIntro>
+    <IndustryGallery/>
+    <div className={`container ${s.galleryNote}`}><p>Support shaped around your organisation, with a scope agreed together.</p><div className={s.countryNames} aria-label="Our focus markets"><span>United Kingdom</span><span>United Arab Emirates</span><span>India</span></div></div>
+  </InnerPage>;
+}

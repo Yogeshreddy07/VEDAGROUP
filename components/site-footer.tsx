@@ -70,7 +70,7 @@ export function SiteFooter() {
       </div>
 
       <div className="container ft-bottom">
-        <p className="ft-markets">{markets.join('  ·  ')}</p>
+        <p className="ft-markets">{markets.map(market=><span key={market}>{market}</span>)}</p>
         <div className="ft-legal">
           <Link href="/privacy">Privacy</Link>
           <Link href="/cookies">Cookies</Link>

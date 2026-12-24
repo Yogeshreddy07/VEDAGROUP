@@ -1,7 +1,24 @@
+import Image from '@/components/resilient-image';
 import { pageMetadata } from '@/lib/seo';
 import { getEnquiryMode } from '@/lib/enquiry-config';
-import { PageHero } from '@/components/shared';
+import { InnerPage, PageIntro } from '@/components/inner-page';
 import { EnquiryForm } from '@/components/enquiry-form';
+import s from './contact.module.css';
+
 export const dynamic='force-dynamic';
-export const metadata=pageMetadata('/contact', "Contact Us", "Contact Veda Group to discuss international market entry, export opportunities, commercial partnerships and your next cross-border business opportunity.", true);
-export default async function Contact({searchParams}:{searchParams:Promise<{service?:string}>}){const {service}=await searchParams;return <><PageHero path="/contact" label="Contact Us" title="Your next opportunity starts here." description="Tell us about your organisation and the market you are exploring. A clear starting point helps us understand how we may be able to help."/><section className="section"><div className="container contact-grid"><aside className="contact-aside"><p className="eyebrow">LET’S TALK</p><h2>A conversation<br/>with purpose.</h2><p>Share a brief outline of your goals, the opportunity you have in mind and the support you are looking for.</p><p>You do not need to have every detail worked out. We begin by exploring fit and possible next steps.</p><div className="scope-note">Services are subject to suitability, availability and an individually agreed scope.</div></aside><EnquiryForm local={getEnquiryMode()==='local'} selected={service||''}/></div></section></>}
+const description='Contact Veda Group to discuss international market entry, commercial partnerships and your next business opportunity.';
+export const metadata=pageMetadata('/contact','Contact Us',description,true);
+
+export default async function Contact({searchParams}:{searchParams:Promise<{service?:string}>}){
+  const {service}=await searchParams;
+  return <InnerPage path="/contact" name="Contact Us" description={description}>
+    <PageIntro name="Contact us" title="Let’s talk about your next market.">Tell us what you have in mind. We will explore where our experience and relationships could help.</PageIntro>
+    <div className={`container ${s.layout}`}>
+      <div className={s.formShell}><EnquiryForm local={getEnquiryMode()==='local'} selected={service||''}/></div>
+      <aside className={s.context} aria-labelledby="conversation-title">
+        <div className={s.photo}><Image src="/images/london.jpg" alt="Tower Bridge and the commercial skyline along the River Thames in London" fill preload sizes="(max-width:520px) 100vw, (max-width:850px) 50vw, 35vw"/></div>
+        <div className={s.contextCopy}><h2 id="conversation-title">A useful first conversation.</h2><p>We review your enquiry, discuss whether there is a suitable fit and agree a practical next step.</p><ul className={s.markets} aria-label="Our focus markets"><li>United Kingdom</li><li>United Arab Emirates</li><li>India</li></ul></div>
+      </aside>
+    </div>
+  </InnerPage>;
+}
