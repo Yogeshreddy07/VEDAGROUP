@@ -59,13 +59,15 @@
 .journeyTab[aria-selected=true]{color:#fff;font-weight:600}
 .journeyTab[aria-selected=true]:after{transform:scaleX(1)}
 .journeyTab:hover{color:white}
-.journeyPanel{display:grid;grid-template-columns:1.2fr 1fr;gap:7%;align-items:center;min-height:440px}
+.journeyPanel{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:0 7%;align-items:start;min-height:440px}
 .journeyPanel[hidden]{display:none}
-.journeyPanel:not([hidden]) .stageStory{animation:response .45s ease both}
-.stagePhoto{position:relative;align-self:stretch;min-height:440px;background:#173346;overflow:hidden}
+.journeyPanel:not([hidden]) .stageWord,.journeyPanel:not([hidden]) .stageCopy{animation:response .45s ease both}
+.stagePhoto{position:relative;align-self:stretch;min-height:440px;background:#173346;overflow:hidden;grid-column:1;grid-row:1/3}
 .stagePhoto img{object-fit:cover;object-position:center}
 .journeyPanel:not([hidden]) .stagePhoto{animation:response .6s ease both}
-.stageStory{padding:22px 0;min-width:0}
+.stageWord{grid-column:2;grid-row:1;align-self:end;padding-top:22px;min-width:0}
+.stageCopy{grid-column:2;grid-row:2;padding-bottom:22px;min-width:0}
+.mobileModels{display:none}
 @keyframes response{from{opacity:.2;transform:translateY(10px)}to{opacity:1;transform:none}}
 .stageWord h2{font-size:clamp(36px,3.8vw,54px);font-weight:700;line-height:1.15;letter-spacing:-.04em;color:white;margin:0 0 17px}
 .stageWord p{font-size:21px;color:#edf2f5;line-height:1.6;max-width:440px;margin:0 0 22px}
@@ -135,4 +137,32 @@
 @media(max-width:1100px){.journeyPanel{gap:6%;grid-template-columns:1.15fr 1fr}.stagePhoto{min-height:420px}.stageWord h2{font-size:40px}.stageWord p{font-size:19px}.stageCopy>p{font-size:15px}}
 @media(max-width:700px){.journey{padding:10px 0 24px}.journeyTabs{gap:16px;margin-bottom:24px;justify-content:space-between;overflow-x:auto;scrollbar-width:thin}.journeyTab{font-size:13px;min-height:52px;flex-shrink:0;padding:16px 0}.journeyPanel{grid-template-columns:1fr;gap:24px;min-height:0}.stagePhoto{min-height:0;aspect-ratio:1.45}.stageStory{padding:0}.stageWord h2{font-size:36px;margin-bottom:13px}.stageWord p{font-size:19px;margin-bottom:18px}.stageCopy>p{font-size:15px;margin-bottom:20px}.outcome{padding:0}.outcome p{font-size:15px}.journeyControls{flex-direction:column;align-items:flex-start;gap:12px;margin-top:24px}.journeyControls p{max-width:440px;font-size:12px}.stageControls{width:100%;justify-content:space-between}.stageControls button{font-size:13px}}
 @media(max-width:370px){.tileContent strong{font-size:18px}.tileArrow{display:none}.journeyTab{font-size:11px}.journeyPanel{min-height:435px}.journeyControls p{max-width:170px}.peoplePhoto{min-height:270px}.countryNames{gap:14px;font-size:12px}}
+/* Mobile compositions use the photograph as a stage, with larger touch controls. */
+@media(max-width:700px){
+ .journey{padding:8px 0 28px}.journey>div{width:100%}
+ .journeyTabs{justify-content:flex-start;gap:28px;margin:0 0 18px;padding:0 20px;scroll-padding-inline:20px;scrollbar-width:none}
+ .journeyTabs::-webkit-scrollbar{display:none}.journeyTab{font-size:16px;min-height:58px;padding:17px 0;white-space:nowrap}
+ .journeyPanel{grid-template-columns:1fr;grid-template-rows:auto auto;gap:0;min-height:0;touch-action:pan-y pinch-zoom}
+ .stagePhoto{grid-column:1;grid-row:1;min-height:0;aspect-ratio:1.05;isolation:isolate}
+ .stagePhoto:after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#061c2ff5,rgba(6,28,47,.12) 70%,transparent)}
+ .journeyPanel:not([hidden]) .stagePhoto{animation:stage-arrival .55s cubic-bezier(.2,.7,.2,1) both}
+ .stageWord{grid-column:1;grid-row:1;align-self:end;z-index:2;padding:24px 26px 28px;pointer-events:none}
+ .stageWord h2{font-size:clamp(40px,10.5vw,49px);margin-bottom:13px;line-height:1.1}
+ .stageWord p{font-size:19px;color:#f3f6f8;margin:0;max-width:360px}
+ .stageCopy{grid-column:1;grid-row:2;padding:26px 24px 0}
+ .stageCopy>p{font-size:16px;line-height:1.9;margin-bottom:23px}.outcome span{font-size:13px;margin-bottom:9px}.outcome p{font-size:16px;line-height:1.8}
+ .journeyControls{padding:0 24px;margin-top:24px;gap:19px}.journeyControls>p{max-width:440px;font-size:12px;line-height:1.9}
+ .stageControls{gap:12px}.stageControls button{flex:1;border:1px solid #667e8e;padding:11px 14px;min-height:49px;font-size:14px;text-align:center}
+ .stageControls button:last-child{background:white;color:#10243a;border-color:white}.stageControls button:disabled{opacity:.35}.stageControls button:hover:not(:disabled){background:#c4e9e1;color:#10243a;text-decoration:none}
+ .engagement{padding-top:48px;padding-bottom:52px;gap:28px}.engagement h2{font-size:34px;line-height:1.2;margin-bottom:21px}.engagement>div>p{font-size:16px;line-height:1.85}
+ .desktopModels{display:none}.mobileModels{display:block;margin-bottom:18px}.mobileModels article{background:#edf2f5;margin-bottom:12px}
+ .mobileModels h3{margin:0}.mobileModels h3 button{padding:19px 22px;min-height:60px;width:100%;text-align:left;border:0;background:none;color:#4c5d6d;font-size:18px;font-weight:600;line-height:1.4}
+ .mobileModels article[data-selected=true] h3 button{background:#10243a;color:white}
+ .mobileModels article>div:not([hidden]){padding:22px;animation:response .4s ease both}.mobileModels p{font-size:16px;line-height:1.85;color:#4c5d6d}
+ .opportunities{padding:32px 26px;margin-bottom:48px}.opportunities h2{font-size:34px}.opportunities p{font-size:16px;line-height:1.85}.opportunities .solidLink{width:100%;min-height:52px;justify-content:center;font-size:15px}.opportunities .solidLink svg{display:none}
+ .eventFeature{width:100%;grid-template-columns:1fr;grid-template-rows:1fr;position:relative;margin-bottom:0;min-height:520px;isolation:isolate}
+ .eventPhoto{grid-column:1;grid-row:1;min-height:520px;isolation:isolate}.eventPhoto:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#061c2ffc,rgba(6,28,47,.8) 35%,transparent 80%);z-index:1}
+ .eventStatus{grid-column:1;grid-row:1;align-self:end;z-index:2;background:none;padding:32px 26px}.eventStatus h2{font-size:35px}.eventStatus p{font-size:16px;line-height:1.8}.eventStatus .textLink{font-size:15px}
+}
+@keyframes stage-arrival{from{opacity:.3;transform:translateX(var(--slide-entry,25px))}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.page *,.page *:before,.page *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

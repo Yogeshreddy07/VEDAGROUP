@@ -5,6 +5,9 @@ import Link from 'next/link';
 import Image from '@/components/resilient-image';
 import { audienceProfiles } from '@/lib/audience-experience';
 import styles from '@/app/who-we-help/audiences.module.css';
+import { MobileStories } from '@/components/mobile-stories';
+import { MobileSectionMotion } from '@/components/mobile-section-motion';
+import m from './mobile-stories.module.css';
 
 export function AudienceExplorer() {
   const [active, setActive] = useState<number | null>(0);
@@ -20,11 +23,12 @@ export function AudienceExplorer() {
     readHash();
     addEventListener('hashchange', readHash);
     addEventListener('popstate', readHash);
-    return () => { removeEventListener('hashchange', readHash); removeEventListener('popstate', readHash); };
+    const mq=matchMedia('(max-width:700px)');mq.addEventListener('change',readHash);
+    return () => { removeEventListener('hashchange', readHash); removeEventListener('popstate', readHash);mq.removeEventListener('change',readHash); };
   }, []);
 
   useEffect(() => {
-    if (!pendingScroll.current || active === null) return;
+    if (!pendingScroll.current || active === null || matchMedia('(max-width:700px)').matches) return;
     pendingScroll.current = false;
     const frame = requestAnimationFrame(() => {
       const button = buttons.current[active];
@@ -45,7 +49,7 @@ export function AudienceExplorer() {
     history.replaceState(history.state, '', next === null ? location.pathname + location.search : `#${audienceProfiles[index].id}`);
   };
 
-  return <section id="audiences" className={`container ${styles.explorer}`} aria-labelledby="audiences-title">
+  return <><MobileSectionMotion/><div className={m.desktopOnly}><section id="audiences" className={`container ${styles.explorer}`} aria-labelledby="audiences-title">
     <div className={styles.explorerHeading}>
       <h2 id="audiences-title">Find your starting point.</h2>
       <p>Choose the description closest to your organisation.</p>
@@ -83,5 +87,7 @@ export function AudienceExplorer() {
     <noscript><style>{`.${styles.explorerLayout}{display:none}`}</style><div className={styles.noScript}>
       {audienceProfiles.map(profile => <article key={profile.id}><h3>{profile.title}</h3><p>{profile.description}</p><Link href={`/services/${profile.service}`}>{profile.serviceLabel}</Link></article>)}
     </div></noscript>
-  </section>;
+  </section></div>
+   <section className={m.mobileOnly} aria-labelledby="mobile-audiences-title" data-mobile-reveal><div className={`${m.heading} ${styles.mobileHeading}`}><h2 id="mobile-audiences-title">Find your starting point.</h2><p>Explore the support closest to your organisation.</p></div><MobileStories label="Organisations we help" hashPrefix="" variant="audience" items={audienceProfiles.map(profile=>({id:profile.id,title:profile.title,image:profile.image,alt:profile.alt,description:profile.description,support:profile.support,service:{href:`/services/${profile.service}`,label:profile.serviceLabel},contact:{href:`/contact?service=${profile.service}`,label:'Discuss your plans'}}))}/><p className={`container ${styles.scope}`}>Every organisation is different. We agree the scope of each engagement after an initial conversation.</p></section>
+  </>;
 }

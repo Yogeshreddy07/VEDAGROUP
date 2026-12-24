@@ -46,6 +46,8 @@
 .noScript p { color: #c7d3dc; }
 .noScript a { display: inline-block; padding: 12px 0; color: #c4e9e1; text-decoration: underline; }
 .page a:focus-visible, .page button:focus-visible { outline: 3px solid #c4e9e1; outline-offset: 5px; }
+.mobileHeading h2{color:white!important;font-size:32px!important}
+.mobileHeading p{color:#c7d3dc!important}
 @media (max-width:1000px) {
  .heroLayout { gap: 6%; grid-template-columns: 1.4fr 1fr; }
  .hero h1 { font-size: 43px; }
