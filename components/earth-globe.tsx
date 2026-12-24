@@ -106,7 +106,7 @@ export function EarthGlobe({ markets, active, onSelect, descriptionId }: Props) 
     <div ref={root} className={styles.globe} data-earth-ready={ready ? 'true' : undefined} role="group" aria-label="Explore markets on the globe"
       onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true); }} onPointerLeave={() => setHovered(false)}
       onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
-      {/* Eager local image participates in the site's existing media-readiness loader. */}
+      {/* The local texture loads independently while the page remains available. */}
       <img ref={image} src="/images/earth/blue-marble-2048.jpg" width="2048" height="1024" alt="" aria-hidden="true" loading="eager" decoding="async" className={styles.earthTexture}/>
       <canvas ref={canvas} className={styles.earthCanvas} width="560" height="560" aria-hidden="true"/>
       <svg viewBox="0 0 560 560" fill="none" aria-hidden="true" className={styles.earthOverlay}>

@@ -25,6 +25,10 @@ node scripts/qa.mjs
 
 Run browser QA against a fresh production preview. Local rate limiting allows five attempts per ten minutes; restarting the server clears only the local test limiter. QA intentionally reaches this limit. Screenshots and machine-readable results are written to ignored `test-results/`.
 
+Loading reliability regression: with a production preview running, set `QA_URL` to its origin and run `node scripts/qa-loading.mjs`. It checks all main pages and service detail pages with indefinitely pending media/fonts, failed media/fonts, blocked JavaScript, disabled JavaScript, and a throttled connection, plus a client navigation and refresh with pending media. Results are saved to `test-results/loading-after.json`.
+
+Page content must never wait for image decoding, font readiness or background-video buffering. The former global media loader could cover already-rendered pages and lock scrolling for 120 seconds; its hydration fallback stopped applying after React took ownership. Pages now display their server-rendered content directly without a global media gate or scroll lock. Existing photo previews and the video poster remain available independently.
+
 ## Content editing
 
 Edit service descriptions, audience categories and process stages in `lib/content.ts`. Main page copy lives in its corresponding `app/` page. Metadata is defined beside each page. `content/insights.json` is reserved for approved future articles; it is empty, and Insights has no navigation or sitemap entry. Connect a CMS only when approved article content and an editorial workflow are available. No articles are invented.

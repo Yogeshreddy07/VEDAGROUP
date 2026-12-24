@@ -26,8 +26,8 @@ try {
     }
     const started=Date.now();
     await page.goto(root,{waitUntil:'domcontentloaded',timeout:90000});
-    await page.waitForFunction(()=>!document.documentElement.classList.contains('booting'),{},{timeout:150000});
-    await page.locator('.page-loader').waitFor({state:'hidden',timeout:150000});
+    await page.locator('h1').waitFor({state:'visible',timeout:15000});
+    assert.equal(await page.locator('.page-loader').count(),0,'media must not cover the page');
     const loaderReleased=Date.now()-started;
     if(!['no-js','blocked-js','blocked-media'].includes(scenario)) await page.waitForFunction(()=>!!document.querySelector('.hero-video')?.src || !!document.querySelector('.hero-play') || matchMedia('(prefers-reduced-motion: reduce)').matches,{},{timeout:45000});
     if(scenario==='fast-mobile' || scenario==='3g') await page.waitForFunction(()=>document.querySelector('.hero-video')?.currentTime>0.3,{},{timeout:150000});
@@ -38,7 +38,7 @@ try {
       const image=document.querySelector('.about-strip-image img');
       const frame=document.querySelector('.about-strip-image');
       const video=document.querySelector('.hero-video');
-      return {loaderHidden:getComputedStyle(document.querySelector('.page-loader')).visibility==='hidden',clip:getComputedStyle(frame).clipPath,opacity:getComputedStyle(frame.parentElement).opacity,preview:getComputedStyle(image).backgroundImage.startsWith('url("data:image/webp'),videoSrc:video.getAttribute('src'),videoTime:video.currentTime,overflow:document.documentElement.scrollWidth>innerWidth+1};
+      return {loaderHidden:!document.querySelector('.page-loader'),clip:getComputedStyle(frame).clipPath,opacity:getComputedStyle(frame.parentElement).opacity,preview:getComputedStyle(image).backgroundImage.startsWith('url("data:image/webp'),videoSrc:video.getAttribute('src'),videoTime:video.currentTime,overflow:document.documentElement.scrollWidth>innerWidth+1};
     });
     assert.equal(state.loaderHidden,true,scenario+' loader');
     assert.equal(state.clip,'none',scenario+' hidden image');

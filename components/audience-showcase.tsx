@@ -46,7 +46,7 @@ export function AudienceShowcase() {
     return () => clearTimeout(t);
   }, [auto, active, loaded]);
 
-  // All photos preload behind the page loader. Keep the previous photo visible
+  // Photos load independently of the page. Keep the previous photo visible
   // until the selected asset has decoded, including when a request is retried.
   useEffect(() => {
     setRequested(previous => {
