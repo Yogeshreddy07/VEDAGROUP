@@ -17,6 +17,10 @@ export function AudienceExplorer() {
 
   useEffect(() => {
     const readHash = () => {
+      if (location.hash === '#exploring-india') {
+        history.replaceState(history.state, '', '#exploring-global-markets');
+        dispatchEvent(new HashChangeEvent('hashchange'));
+      }
       const index = audienceProfiles.findIndex(profile => `#${profile.id}` === location.hash);
       if (index >= 0) { pendingScroll.current = true; setActive(index); setShownImage(index); }
     };

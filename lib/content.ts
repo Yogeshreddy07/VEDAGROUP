@@ -7,7 +7,7 @@ export const services = [
 export const audiences = [
  ['International expansion','For established businesses considering their next market. Explore potential routes, relevant relationships and a practical scope for expansion.'],
  ['Exporters & manufacturers','For product businesses ready to explore overseas demand. Begin with potential buyers, distributor relationships and routes to market.'],
- ['Businesses exploring India','For international organisations considering India. Explore market-entry priorities, potential local partners and introductions to suitable specialists.'],
+ ['Businesses exploring global markets','For organisations exploring business opportunities worldwide. Assess potential markets, connect with relevant partners and plan your next steps across borders.'],
  ['Education & institutions','For universities and education providers exploring cross-border collaboration. Clarify partnership objectives and develop relevant institutional conversations.'],
  ['B2B & technology','For B2B and technology companies developing new customer channels. Explore commercial partnerships and relationships aligned with your growth objectives.'],
  ['Investors & business owners','For investors and owners exploring a commercial opportunity. Start with a focused conversation about your objectives and the connections that may be relevant.']
@@ -15,14 +15,15 @@ export const audiences = [
 export const industries = [
  ['International Trade & Commerce','Importers, exporters, trading companies, distributors, suppliers and businesses involved in cross-border commerce.'],
  ['Manufacturing & Industrial','Manufacturers, industrial suppliers and production businesses exploring export markets, distribution partnerships and international commercial opportunities.'],
+ ['Agriculture','Growers, agricultural producers and agribusinesses exploring international buyers, distribution partners and cross-border commercial opportunities.'],
  ['Real Estate & Property','Property developers, real estate businesses and property-related organisations requiring general commercial research or business development support.'],
  ['Education & Training','Educational institutions, training providers and international education businesses.'],
  ['Technology & Professional Services','Technology companies, professional service providers and other businesses pursuing international growth.']
 ];
 export const faqs: [string, string][] = [
   ['What does Veda Group do?', 'Veda Group is an international business development firm. We help businesses and institutions explore new markets, develop commercial relationships and pursue cross-border opportunities, from early market research through to introductions and follow-up.'],
-  ['Which markets do you work across?', 'Our work centres on the United Kingdom, the United Arab Emirates and India, supporting organisations moving between these markets as well as those exploring them for the first time.'],
-  ['Who do you typically work with?', 'Established businesses planning international expansion, exporters and manufacturers, international organisations exploring India, universities and education providers, B2B and technology companies, and investors or business owners assessing a commercial opportunity.'],
+  ['Which markets do you work across?', 'We support organisations exploring opportunities across global markets, with particular focus on the United Kingdom, the United Arab Emirates and India. The scope of each engagement depends on your target market and objectives.'],
+  ['Who do you typically work with?', 'Established businesses planning international expansion, exporters and manufacturers, organisations exploring global markets, agricultural producers and agribusinesses, universities and education providers, B2B and technology companies, and investors or business owners assessing a commercial opportunity.'],
   ['Can you represent us in a new market without us building a local team?', 'Yes. Through market representation and outsourced business development, we can act as your local commercial presence within an agreed mandate, identifying prospective customers and partners and coordinating meetings and follow-up.'],
   ['How are engagements structured?', 'Engagements are project-based for defined assignments, on an ongoing retainer for continuing representation, or on agreed outcome-based fees where suitable and legally permissible. The right model is agreed once we understand your objectives.'],
   ['Do you provide legal, tax or corporate finance advice?', 'No. Veda Group does not provide corporate finance, valuation, legal or tax advice. Where that expertise is needed, we coordinate with appropriately qualified and, where required, authorised professionals.'],

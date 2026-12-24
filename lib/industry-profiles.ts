@@ -12,6 +12,12 @@ export const industryProfiles = [
     service:'strategic-partnerships',serviceLabel:'Trade and partnership support',
   },
   {
+    id:'agriculture',title:'Agriculture',image:'/images/editorial/agriculture.webp',alt:'Illustrative view of cultivated fields with green crop rows and golden wheat plots',
+    description:'For growers, agricultural producers and agribusinesses exploring opportunities in international markets.',
+    support:['Research demand and routes to market for agricultural products','Identify potential buyers, distributors and supply partners','Coordinate commercial introductions and follow up'],
+    service:'strategic-partnerships',serviceLabel:'Agricultural trade and partnership support',
+  },
+  {
     id:'property',title:'Real estate & property',image:'/images/architecture.jpg',alt:'Modern commercial architecture viewed from street level',
     description:'For property businesses seeking commercial perspective and relevant business relationships.',
     support:['Research the commercial landscape','Identify relevant business contacts','Coordinate with qualified specialists where needed'],

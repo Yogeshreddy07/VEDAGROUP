@@ -3,7 +3,7 @@ import { InnerPage, PageIntro } from '@/components/inner-page';
 import { IndustryGallery } from '@/components/industry-gallery';
 import s from '@/components/inner-pages.module.css';
 
-const description='International business development for manufacturing, trade, property, education, technology and professional services across the UK, UAE and India.';
+const description='International business development for agriculture, manufacturing, trade, property, education, technology and professional services across global markets.';
 export const metadata=pageMetadata('/industries','Industries',description,true);
 
 export default function Industries(){
