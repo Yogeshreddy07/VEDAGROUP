@@ -1,22 +1,15 @@
-# Media reliability fixes — 23 December 2026
+# Media reliability - 24 December 2026
 
-The mobile failures came from missing image previews and error recovery, pre-hydration CSS that hid image sections, six competing audience image downloads, and silent video playback failures. Mobile width also forced the compressed 576p source regardless of available bandwidth.
+The hero serves the existing 1080p Tower Bridge file unchanged on every connection. It never falls back to the 576p encode. Reduced-motion visitors retain the poster; blocked autoplay provides a manual play button. Buffering preserves the last frame, and playback pauses when off-screen or in a hidden tab.
 
-Changes:
-- Branded, centered Veda Group loader with three animated dots. It waits for the first-screen poster and fonts, with an independent five-second deadline even if application JavaScript fails. Below-fold downloads do not block access.
-- Inline photo previews (14 KB for the complete manifest), optimized image quality, direct-file recovery when image optimization fails, preview recovery if both requests fail, and retries when connectivity returns.
-- Server content remains visible before hydration. Removed the root route-loading Suspense boundary after testing revealed it left streamed content hidden with JavaScript disabled.
-- HD video on adequate connections; the smaller source on 3G. Buffer reserve before playback, poster fallback during buffering, bounded HD-to-small recovery, manual playback when autoplay is denied, and off-screen/tab pausing.
-- Data Saver, 2G, and reduced-motion visitors retain the poster. No fresh network media can be downloaded without a connection; inline previews keep already-delivered page content presentable.
-- Audience photos load on demand and retain the previous loaded photo during switching. The scrolled header is opaque to prevent text bleed-through.
+The white startup loader uses a larger VEDA GROUP wordmark, the business-development tagline, and three animated dots. There is no fixed preview delay. It waits for page images to load and decode, fonts to load, and the hero video to signal canplaythrough (or error). A completed visit sets a session hint that suppresses the initial loader flash; readiness is still checked on every navigation. Subsequent loading indicators appear only if media is still pending after a 500 ms grace period; that grace period never delays ready content. An eight-second bootstrap escape handles blocked application scripts, and a two-minute readiness escape prevents indefinite blocking on stalled requests. Disabled JavaScript leaves content accessible.
+
+Editorial images use the existing local files without additional image optimization. Inline previews remain while downloads are pending, failed requests can retry, and connectivity restoration retries the original asset. All audience photos preload; switching retains the previous photo until its replacement loads. Image sections remain visible without scroll enhancement.
 
 Validation:
-- Production build and TypeScript passed; all 29 existing tests passed.
-- `node scripts/qa-media.mjs` passes fast mobile, throttled 3G (750 kbps, 300 ms latency, 4x CPU), 2G policy, blocked media, blocked application JavaScript, JavaScript disabled, autoplay denial, and byte-range response checks. Video currentTime advances for both HD and 3G playback.
-- On a fresh 3G navigation, document parsing and resource delivery still take time; the loader deadline runs from script execution, not the start of the network request. No claim of instant loading is made.
-- Production host returned HTTP 206 and correct Content-Range for the existing video and photo. Both MP4s already contain front-loaded moov metadata.
-- Verified every rendered main-content image loads across 13 pages at desktop width, with no runtime errors.
-- Browser results and screenshots are saved locally under `outputs/media-qa/`.
+- Production build, TypeScript, and all 29 existing tests pass.
+- Media browser checks passed fast mobile, throttled 3G, 2G source policy, blocked media, blocked scripts, disabled JavaScript, blocked autoplay, and video byte-range responses.
+- Follow-up loader checks verified cached reloads do not flash the loader, delayed media on returning visits still triggers it, and About Us navigation completes with all images loaded.
+- Local media references contain no missing files. The video asset was not modified or re-encoded.
 
-Regenerate previews after changing photos: `node scripts/generate-image-previews.mjs`.
-Run media checks against a production build: start Next on port 3849, then `node scripts/qa-media.mjs` (or set QA_URL).
+Run browser checks against a fresh production preview on port 3849 with `node scripts/qa-media.mjs`, or set QA_URL. Screenshots and results are local under outputs/media-qa. Regenerate image previews after changing photos with `node scripts/generate-image-previews.mjs`.

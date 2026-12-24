@@ -17,7 +17,7 @@ const CYCLE = 5200;
 export function AudienceShowcase() {
   const [active, setActive] = useState(0);
   const [displayed, setDisplayed] = useState(0);
-  const [requested, setRequested] = useState([0]);
+  const [requested, setRequested] = useState(images.map((_, i) => i));
   const [inView, setInView] = useState(false);
   const [loaded, setLoaded] = useState<boolean[]>(() => images.map(() => false));
   const [paused, setPaused] = useState(false);
@@ -46,8 +46,8 @@ export function AudienceShowcase() {
     return () => clearTimeout(t);
   }, [auto, active, loaded]);
 
-  // Keep the previous photo until the selected one is decoded, and avoid six
-  // simultaneous image downloads competing with the first screen on mobile.
+  // All photos preload behind the page loader. Keep the previous photo visible
+  // until the selected asset has decoded, including when a request is retried.
   useEffect(() => {
     setRequested(previous => {
       const wanted = [active, ...(canAuto && inView ? [(active + 1) % images.length] : [])];

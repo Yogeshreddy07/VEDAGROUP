@@ -1,22 +1,17 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 
-type Conn = { saveData?: boolean; effectiveType?: string; downlink?: number };
-const SMALL = '/videos/tower-bridge-576.mp4';
+// Keep the existing HD file unchanged on every connection.
 const LARGE = '/videos/tower-bridge-1080.mp4';
 
 export function HeroVideo() {
   const ref = useRef<HTMLVideoElement>(null);
-  const [src, setSrc] = useState<string>();
+  const [src, setSrc] = useState<string | undefined>(LARGE);
   const [playing, setPlaying] = useState(false);
   const [manual, setManual] = useState(false);
 
   useEffect(() => {
-    const conn = (navigator as Navigator & { connection?: Conn }).connection;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (conn?.saveData || /(^|-)2g$/.test(conn?.effectiveType || '')) { setManual(true); return; }
-    // High-density phones deserve HD too; bandwidth, rather than screen width, sets quality.
-    setSrc(conn?.effectiveType === '3g' || (conn?.downlink !== undefined && conn.downlink < 2) ? SMALL : LARGE);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) setSrc(undefined);
   }, []);
 
   useEffect(() => {
@@ -28,10 +23,9 @@ export function HeroVideo() {
     const fallback = () => {
       setPlaying(false);
       video.pause();
-      if (src === LARGE) setSrc(SMALL);
-      else { video.removeAttribute('src'); video.load(); setManual(true); }
+      setManual(true);
     };
-    const armDeadline = () => { clearTimeout(deadline); deadline = setTimeout(fallback, 12000); };
+    const armDeadline = () => { clearTimeout(deadline); deadline = setTimeout(() => setManual(true), 45000); };
     const play = () => {
       if (!visible || document.hidden || !video.getAttribute('src')) return;
       // Build a small reserve before starting/resuming instead of showing partial frames.
@@ -44,7 +38,7 @@ export function HeroVideo() {
       video.play().catch(() => { if (!disposed) { setPlaying(false); setManual(true); clearTimeout(deadline); } });
     };
     const onPlaying = () => { clearTimeout(deadline); setPlaying(true); setManual(false); };
-    const onWaiting = () => { video.pause(); setPlaying(false); armDeadline(); };
+    const onWaiting = () => { armDeadline(); };
     const onVisibility = () => { if (document.hidden) { video.pause(); clearTimeout(deadline); } else if (visible) { armDeadline(); play(); } };
     video.addEventListener('playing', onPlaying);
     video.addEventListener('waiting', onWaiting);
@@ -78,12 +72,12 @@ export function HeroVideo() {
   const resume = () => {
     const video = ref.current;
     if (!video) return;
-    if (!src) { setSrc(SMALL); return; }
-    if (!video.getAttribute('src')) { video.src = src; video.load(); }
+    if (!src) { setSrc(LARGE); return; }
+    if (!video.getAttribute('src') || video.error) { video.src = src; video.load(); }
     video.play().catch(() => setManual(true));
   };
   return <><video ref={ref} className={'hero-video' + (playing ? ' is-playing' : '')}
     src={src} poster="/videos/tower-bridge-poster-1080.jpg" muted loop playsInline preload="auto"
     aria-hidden="true" tabIndex={-1} disablePictureInPicture/>
-    {manual && <button type="button" className="hero-play" onClick={resume}>Play background video <span aria-hidden="true">?</span></button>}</>;
+    {manual && <button type="button" className="hero-play" onClick={resume}>Play background video <span aria-hidden="true">↗</span></button>}</>;
 }

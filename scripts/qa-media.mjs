@@ -26,10 +26,11 @@ try {
     }
     const started=Date.now();
     await page.goto(root,{waitUntil:'domcontentloaded',timeout:90000});
-    await page.waitForFunction(()=>!document.documentElement.classList.contains('booting'),{},{timeout:8000});
+    await page.waitForFunction(()=>!document.documentElement.classList.contains('booting'),{},{timeout:150000});
+    await page.locator('.page-loader').waitFor({state:'hidden',timeout:150000});
     const loaderReleased=Date.now()-started;
     if(!['no-js','blocked-js','blocked-media'].includes(scenario)) await page.waitForFunction(()=>!!document.querySelector('.hero-video')?.src || !!document.querySelector('.hero-play') || matchMedia('(prefers-reduced-motion: reduce)').matches,{},{timeout:45000});
-    if(scenario==='fast-mobile' || scenario==='3g') await page.waitForFunction(()=>document.querySelector('.hero-video')?.currentTime>0.3,{},{timeout:30000});
+    if(scenario==='fast-mobile' || scenario==='3g') await page.waitForFunction(()=>document.querySelector('.hero-video')?.currentTime>0.3,{},{timeout:150000});
     if(scenario==='autoplay-denied') await page.locator('.hero-play').waitFor({state:'visible'});
     await page.locator('.about-strip-image').scrollIntoViewIfNeeded();
     await page.waitForTimeout(scenario==='blocked-media'?1000:300);
@@ -44,8 +45,8 @@ try {
     assert.equal(state.opacity,'1',scenario+' hidden image parent');
     assert.equal(state.preview,true,scenario+' missing preview');
     assert.equal(state.overflow,false,scenario+' overflow');
-    if(scenario==='3g') assert.match(state.videoSrc,/576/);
-    if(scenario==='2g') assert.equal(state.videoSrc,null);
+    if(scenario==='3g') assert.match(state.videoSrc,/1080/);
+    if(scenario==='2g') assert.match(state.videoSrc,/1080/);
     assert.deepEqual(errors,[],scenario+' runtime errors');
     await page.screenshot({path:`outputs/media-qa/${scenario}.png`});
     results.push({scenario,loaderReleased,...state});
