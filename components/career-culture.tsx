@@ -4,9 +4,9 @@ import s from './inner-pages.module.css';
 import m from './mobile-stories.module.css';
 
 const stories:MobileStory[]=[
- {id:'curiosity',title:'Stay curious.',image:'/images/editorial/understanding-conversation.webp',alt:'An adviser listening carefully to a different perspective',description:'Listen closely. Make room for a different perspective.'},
+ {id:'curiosity',title:'Stay curious.',image:'/images/editorial/career-curiosity.webp',alt:'Illustrative colleagues exploring ideas on a whiteboard',description:'Listen closely. Make room for a different perspective.'},
  {id:'trust',title:'Earn trust.',image:'/images/editorial/careers-team.webp',alt:'Colleagues exchanging ideas around a meeting table',description:'Be clear, considerate and dependable in every relationship.'},
- {id:'action',title:'See it through.',image:'/images/editorial/collaborative-planning.webp',alt:'Colleagues working through agreed next steps together',description:'Take responsibility for the next step and keep people informed.'},
+ {id:'action',title:'See it through.',image:'/images/editorial/career-action.webp',alt:'Illustrative colleagues reviewing a project task list and timeline',description:'Take responsibility for the next step and keep people informed.'},
 ];
 
 export function CareerCulture(){return <>

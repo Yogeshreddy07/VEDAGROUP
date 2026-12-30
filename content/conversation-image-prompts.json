@@ -1,0 +1,43 @@
+{
+  "generator": "Built-in image_gen",
+  "date": "2026-12-30",
+  "commonPrompt": "Use case: photorealistic-natural. Wide landscape 3:2 architectural editorial photograph for a premium international business development website's dark navy contact call to action. Natural realistic materials; refined muted teal, stone and navy palette; wide crop-safe composition; atmospheric but believable. No text, logos or watermarks. Illustrative, not actual Veda Group premises or events.",
+  "images": [
+    {
+      "file": "public/images/editorial/cta-services.webp",
+      "scene": "A contemporary commercial district at dawn seen across a landscaped public plaza, long architectural lines and glass facades"
+    },
+    {
+      "file": "public/images/editorial/cta-market-entry.webp",
+      "scene": "A modern international harbour city seen from a high terrace, layered waterfront architecture and distant shipping routes at blue hour"
+    },
+    {
+      "file": "public/images/editorial/cta-representation.webp",
+      "scene": "An elegant business centre lobby opening toward a sunlit city street, limestone columns and glass doors, no people"
+    },
+    {
+      "file": "public/images/editorial/cta-partnerships.webp",
+      "scene": "Two distinct contemporary buildings joined by an open pedestrian walkway above a landscaped courtyard, architectural wide view"
+    },
+    {
+      "file": "public/images/editorial/cta-advisory.webp",
+      "scene": "A quiet executive library with oak shelving, two armchairs and a distant city view, no people"
+    },
+    {
+      "file": "public/images/editorial/cta-industries.webp",
+      "scene": "A contemporary industrial research campus with landscaped paths, glass laboratories and production buildings in evening light"
+    },
+    {
+      "file": "public/images/editorial/cta-approach.webp",
+      "scene": "An elegant stone stairway ascending through a contemporary architectural courtyard toward soft daylight"
+    },
+    {
+      "file": "public/images/editorial/cta-careers.webp",
+      "scene": "A bright communal workspace with varied desks, plants and a broad window, no people, welcoming lived-in details"
+    },
+    {
+      "file": "public/images/editorial/cta-events.webp",
+      "scene": "A sophisticated atrium prepared for a professional reception, small clusters of tables and soft warm lighting, no people"
+    }
+  ]
+}

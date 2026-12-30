@@ -3,7 +3,7 @@ import Image from '@/components/resilient-image';
 import { pageMetadata } from '@/lib/seo';
 import { InnerPage, PageIntro } from '@/components/inner-page';
 import { services } from '@/lib/content';
-import { serviceImages } from '@/lib/imagery';
+import { serviceCollectionImages } from '@/lib/imagery';
 import { serviceExperience } from '@/lib/service-experience';
 import s from './services.module.css';
 
@@ -18,7 +18,7 @@ export default function Services(){
     {column.map(index=>{
      const service=services[index];
      return <Link key={service.slug} className={s.serviceLink} href={`/services/${service.slug}`} aria-label={`Explore ${service.title}`}>
-      <div className={s.collectionPhoto}><Image {...serviceImages[service.slug]} alt="" fill preload={index<2} sizes="(max-width:700px) 100vw, 50vw"/></div>
+      <div className={s.collectionPhoto}><Image {...serviceCollectionImages[service.slug]} alt="" fill preload={index<2} sizes="(max-width:700px) 100vw, 50vw"/></div>
       <h2>{serviceExperience[service.slug].title}</h2><p>{service.summary}</p><span className={s.viewLink}>View service</span>
      </Link>;
     })}

@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from '@/components/resilient-image';
 import { pageMetadata } from '@/lib/seo';
-import { serviceImages } from '@/lib/imagery';
+import { serviceDetailImages } from '@/lib/imagery';
 import { services, serviceSeo } from '@/lib/content';
 import { serviceExperience } from '@/lib/service-experience';
 import { InnerPage } from '@/components/inner-page';
@@ -26,7 +26,7 @@ export default async function Service({params}:{params:Promise<{slug:string}>}){
  return <InnerPage path={`/services/${service.slug}`} name={service.title} description={service.intro}>
   <header className={`container ${s.hero}`}>
    <div className={s.heroCopy}><Link href="/services" className={s.backLink}>All services</Link><h1>{experience.title}</h1><p>{service.intro}</p></div>
-   <div className={s.heroPhoto}><Image {...serviceImages[service.slug]} fill preload sizes="(max-width:700px) 100vw, 48vw"/></div>
+   <div className={s.heroPhoto}><Image {...serviceDetailImages[service.slug]} fill preload sizes="(max-width:700px) 100vw, 48vw"/></div>
   </header>
 
   <section className={`container ${s.scope}`} aria-label="Service scope and suitability">
@@ -49,7 +49,7 @@ export default async function Service({params}:{params:Promise<{slug:string}>}){
    {serviceSeo[service.slug].related.map(relatedSlug=>{
     const related=services.find(item=>item.slug===relatedSlug)!;
     return <Link className={s.relatedLink} key={related.slug} href={`/services/${related.slug}`}>
-     <div className={s.relatedPhoto}><Image {...serviceImages[related.slug]} alt="" fill sizes="(max-width:700px) 115px, 175px"/></div><div><h3>{serviceExperience[related.slug].title}</h3><p>{related.summary}</p></div>
+     <div><h3>{serviceExperience[related.slug].title} <span aria-hidden="true">↗</span></h3><p>{related.summary}</p></div>
     </Link>;
    })}
   </div></section>

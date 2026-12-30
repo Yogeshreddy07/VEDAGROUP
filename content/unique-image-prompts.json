@@ -1,0 +1,111 @@
+{
+  "generator": "Built-in image_gen",
+  "date": "2026-12-30",
+  "commonPrompt": "Use case: photorealistic-natural. One landscape 3:2 editorial website photograph for international business development. Premium natural photography, realistic people and materials, refined navy and warm neutral palette, crop-safe composition. No text, logos, watermark. Illustrative, not actual Veda Group staff or premises.",
+  "images": [
+    {
+      "file": "public/images/editorial/home-relationships.webp",
+      "scene": "A quiet riverside pedestrian walkway in a contemporary international business district at morning, two distant professionals walking together, wide architectural composition, no recognisable landmarks."
+    },
+    {
+      "file": "public/images/editorial/contact-conversation.webp",
+      "scene": "An inviting small meeting area with two empty armchairs, a round wooden table and a notebook beside a window overlooking a leafy city street, warm natural daylight."
+    },
+    {
+      "file": "public/images/editorial/service-market-detail.webp",
+      "scene": "Two international market analysts reviewing a large wall map and a laptop in a daylight office, candid side angle, business context without legible data."
+    },
+    {
+      "file": "public/images/editorial/service-representation-detail.webp",
+      "scene": "A business representative welcoming a visiting executive in a bright modern commercial building lobby, candid full length composition."
+    },
+    {
+      "file": "public/images/editorial/service-partnership-detail.webp",
+      "scene": "Two small business delegations meeting across a round oak table in a sunlit contemporary office, wide view, collaborative conversation."
+    },
+    {
+      "file": "public/images/editorial/service-advisory-detail.webp",
+      "scene": "An executive and an adviser studying printed financial charts at a walnut desk, close editorial view of the working scene, no readable data."
+    },
+    {
+      "file": "public/images/editorial/audience-expansion.webp",
+      "scene": "An international business founder looking out across a modern city from an upper floor office, thoughtful three-quarter back view."
+    },
+    {
+      "file": "public/images/editorial/audience-exporters.webp",
+      "scene": "A manufacturer and a distribution manager inspecting packaged products on shelving in a clean logistics warehouse, wide candid view."
+    },
+    {
+      "file": "public/images/editorial/audience-exploration.webp",
+      "scene": "A founder comparing several international market research sheets at a bright studio desk with a globe nearby, overhead composition."
+    },
+    {
+      "file": "public/images/editorial/audience-education.webp",
+      "scene": "Three university international relations professionals talking in a modern campus library with books and tall windows, candid wide view."
+    },
+    {
+      "file": "public/images/editorial/audience-technology.webp",
+      "scene": "Two B2B software founders reviewing an application on a large monitor in a contemporary technology workspace, side view, no readable UI."
+    },
+    {
+      "file": "public/images/editorial/audience-investors.webp",
+      "scene": "A business owner and an adviser reviewing a commercial property scale model on a meeting table, daylight architectural office."
+    },
+    {
+      "file": "public/images/editorial/industry-trade.webp",
+      "scene": "A container train entering a busy intermodal freight terminal at sunrise, cranes and orderly containers, wide infrastructure photograph."
+    },
+    {
+      "file": "public/images/editorial/industry-education.webp",
+      "scene": "A modern university learning space with adult learners attending a professional training workshop, lecturer at a whiteboard, candid wide view."
+    },
+    {
+      "file": "public/images/editorial/industry-technology.webp",
+      "scene": "A clean data centre corridor with server racks and a technician inspecting equipment, soft neutral lighting, wide symmetric composition."
+    },
+    {
+      "file": "public/images/editorial/approach-understand.webp",
+      "scene": "An adviser listening to a founder across a small cafe meeting table beside a garden window, close candid profile composition."
+    },
+    {
+      "file": "public/images/editorial/approach-assess.webp",
+      "scene": "Two researchers reviewing a pinboard of market maps and commercial observations in a quiet office, thoughtful standing discussion."
+    },
+    {
+      "file": "public/images/editorial/approach-plan.webp",
+      "scene": "Overhead close view of hands arranging unlabelled project milestone cards and a paper calendar on a light oak table, practical planning."
+    },
+    {
+      "file": "public/images/editorial/approach-connect.webp",
+      "scene": "A host introducing two business professionals at an intimate daytime industry gathering, relaxed conversation near tall windows."
+    },
+    {
+      "file": "public/images/editorial/career-curiosity.webp",
+      "scene": "Two colleagues exploring an idea on a whiteboard with simple abstract sketches, bright creative office, candid shoulder-height framing."
+    },
+    {
+      "file": "public/images/editorial/career-action.webp",
+      "scene": "A colleague checking a project task list beside a laptop while another points at a printed timeline, close view, calm office daylight."
+    },
+    {
+      "file": "public/images/editorial/event-briefing.webp",
+      "scene": "A small business audience listening to a market analyst presenting an abstract map on a projection screen, daylight seminar room, wide back-of-room view."
+    },
+    {
+      "file": "public/images/editorial/event-roundtable.webp",
+      "scene": "Six international professionals seated around a circular conference table sharing ideas, warm daylight, wide candid composition."
+    },
+    {
+      "file": "public/images/editorial/event-networking.webp",
+      "scene": "A small group of international professionals talking over coffee in a contemporary atrium at a daytime networking gathering, candid medium-wide view."
+    },
+    {
+      "file": "public/images/editorial/cta-about.webp",
+      "scene": "Architectural view upward through pale stone arches framing a blue sky, elegant international commercial architecture, wide minimal composition."
+    },
+    {
+      "file": "public/images/editorial/cta-audiences.webp",
+      "scene": "An elevated pedestrian bridge linking two modern glass commercial buildings, early evening blue hour, wide minimal architectural composition."
+    }
+  ]
+}

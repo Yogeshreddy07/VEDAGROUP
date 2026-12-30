@@ -77,7 +77,8 @@ export function AudienceExplorer() {
           </button></h3>
           <div id={`${profile.id}-panel`} role="region" aria-labelledby={`${profile.id}-trigger`} hidden={active !== index} className={styles.detail}>
             <div className={styles.mobileImage}><Image src={profile.image} alt={profile.alt} fill sizes="(max-width:700px) 100vw, 1px"/></div>
-            <p>{profile.description}</p>
+            <p className={styles.detailHook}>{profile.hook}</p>
+            <p>{profile.story}</p>
             <ul>{profile.support.map(item => <li key={item}>{item}</li>)}</ul>
             <div className={styles.detailActions}>
               <Link className={styles.serviceLink} href={`/services/${profile.service}`}>{profile.serviceLabel}</Link>
@@ -92,6 +93,6 @@ export function AudienceExplorer() {
       {audienceProfiles.map(profile => <article key={profile.id}><h3>{profile.title}</h3><p>{profile.description}</p><Link href={`/services/${profile.service}`}>{profile.serviceLabel}</Link></article>)}
     </div></noscript>
   </section></div>
-   <section className={m.mobileOnly} aria-labelledby="mobile-audiences-title" data-mobile-reveal><div className={`${m.heading} ${styles.mobileHeading}`}><h2 id="mobile-audiences-title">Find your starting point.</h2><p>Explore the support closest to your organisation.</p></div><MobileStories label="Organisations we help" hashPrefix="" variant="audience" items={audienceProfiles.map(profile=>({id:profile.id,title:profile.title,image:profile.image,alt:profile.alt,description:profile.description,support:profile.support,service:{href:`/services/${profile.service}`,label:profile.serviceLabel},contact:{href:`/contact?service=${profile.service}`,label:'Discuss your plans'}}))}/><p className={`container ${styles.scope}`}>Every organisation is different. We agree the scope of each engagement after an initial conversation.</p></section>
+   <section className={m.mobileOnly} aria-labelledby="mobile-audiences-title" data-mobile-reveal><div className={`${m.heading} ${styles.mobileHeading}`}><h2 id="mobile-audiences-title">Find your starting point.</h2><p>Explore the support closest to your organisation.</p></div><MobileStories label="Organisations we help" hashPrefix="" variant="audience" items={audienceProfiles.map(profile=>({id:profile.id,title:profile.title,image:profile.image,alt:profile.alt,description:profile.story,support:profile.support,service:{href:`/services/${profile.service}`,label:profile.serviceLabel},contact:{href:`/contact?service=${profile.service}`,label:'Discuss your plans'}}))}/><p className={`container ${styles.scope}`}>Every organisation is different. We agree the scope of each engagement after an initial conversation.</p></section>
   </>;
 }

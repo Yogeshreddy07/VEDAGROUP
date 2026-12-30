@@ -3,7 +3,6 @@ import Image from '@/components/resilient-image';
 import { StructuredData } from '@/components/structured-data';
 import { pageMetadata, pageSchema } from '@/lib/seo';
 import styles from './about.module.css';
-import { CtaBand } from '@/components/cta-band';
 import { AboutMotion, PurposePanel, MarketExplorer } from '@/components/about-experience';
 import localFont from 'next/font/local';
 
@@ -71,6 +70,5 @@ export default function About() {
       </div>
     </section>
 
-    <CtaBand/>
   </div>;
 }

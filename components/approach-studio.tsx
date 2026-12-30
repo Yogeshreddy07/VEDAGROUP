@@ -6,11 +6,11 @@ import { MobileSectionMotion } from '@/components/mobile-section-motion';
 import s from './inner-pages.module.css';
 
 const stages=[
-  {id:'understand',title:'Understand',line:'Start with the right questions.',copy:'We listen to your ambitions, your organisation and the market you have in mind. Together, we identify what matters most.',outcome:'A shared understanding of your objectives.'},
-  {id:'assess',title:'Assess',line:'Put the opportunity in context.',copy:'We explore potential routes, market conditions and practical constraints. We discuss where our support fits and where specialist input may help.',outcome:'A clearer view of the options and the fit.'},
-  {id:'plan',title:'Plan',line:'Agree a practical way forward.',copy:'We define the work, responsibilities and next steps with you. The engagement takes shape around your priorities and the opportunity.',outcome:'An agreed scope, with clear responsibilities.'},
-  {id:'connect',title:'Connect',line:'Bring the right people together.',copy:'Where appropriate, we identify relevant contacts, make introductions and support commercial relationships within the agreed mandate.',outcome:'Purposeful conversations with relevant contacts.'},
-  {id:'progress',title:'Progress',line:'Keep the next step moving.',copy:'We coordinate follow up, communicate clearly and review progress together. What we learn informs your next commercial decision.',outcome:'Coordinated action and a shared view of progress.'},
+  {id:'understand',title:'Understand',line:'Start with the right questions.',copy:'Every engagement begins by listening. We explore your ambitions, your organisation, what you have tried before and the market you have in mind. Together, we identify what matters most.',happens:['An open conversation about your goals and constraints','A look at your offer, capacity and timing'],outcome:'A shared understanding of your objectives.'},
+  {id:'assess',title:'Assess',line:'Put the opportunity in context.',copy:'We explore potential routes, market conditions and practical constraints. We are candid about where our support fits, and where specialist input may help.',happens:['Research into the market and likely routes in','A view of relevant buyers, partners and stakeholders'],outcome:'A clearer view of the options and the fit.'},
+  {id:'plan',title:'Plan',line:'Agree a practical way forward.',copy:'We define the work, responsibilities and next steps with you. The engagement takes shape around your priorities, your resources and the opportunity.',happens:['A defined scope and way of working','Milestones, and how progress will be reviewed'],outcome:'An agreed scope, with clear responsibilities.'},
+  {id:'connect',title:'Connect',line:'Bring the right people together.',copy:'Where appropriate, we identify relevant contacts, make introductions and support commercial relationships within the agreed mandate. Every introduction is prepared.',happens:['Prepared, purposeful introductions','Support around meetings, locally where needed'],outcome:'Purposeful conversations with relevant contacts.'},
+  {id:'progress',title:'Progress',line:'Keep the next step moving.',copy:'We coordinate follow up, communicate clearly and review progress together. What we learn informs your next commercial decision.',happens:['Coordinated follow up after each conversation','Regular, plain spoken progress updates'],outcome:'Coordinated action and a shared view of progress.'},
 ];
 const models=[
   {id:'project',title:'Project work',copy:'A defined assignment with a clear scope. Suited to market research, entry planning or a specific business development objective.'},
@@ -19,10 +19,10 @@ const models=[
 ];
 
 const stageImages=[
- {src:'/images/editorial/understanding-conversation.webp',alt:'An adviser listening closely during a conversation'},
- {src:'/images/editorial/international-market-entry.webp',alt:'A waterfront commercial district representing the context of a new market'},
- {src:'/images/editorial/considered-approach.webp',alt:'A map and notebook prepared for a market planning conversation'},
- {src:'/images/editorial/strategic-partnerships.webp',alt:'Professionals discussing a potential commercial partnership'},
+ {src:'/images/editorial/approach-understand.webp',alt:'Illustrative adviser listening to a founder beside a garden window'},
+ {src:'/images/editorial/approach-assess.webp',alt:'Illustrative researchers reviewing market observations on a pinboard'},
+ {src:'/images/editorial/approach-plan.webp',alt:'Illustrative project milestone cards arranged on a planning table'},
+ {src:'/images/editorial/approach-connect.webp',alt:'Illustrative host introducing business professionals at an industry gathering'},
  {src:'/images/editorial/collaborative-planning.webp',alt:'Colleagues reviewing a plan and coordinating their next steps'},
 ];
 
@@ -55,7 +55,7 @@ export function ApproachStudio(){
         const start=touch.current;touch.current=null;if(!start||!matchMedia('(max-width:700px)').matches)return;const dx=e.changedTouches[0].clientX-start.x;const dy=e.changedTouches[0].clientY-start.y;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)choose(active+(dx<0?1:-1));
       }}>
         <div className={s.stagePhoto} data-mobile-photo><Image {...stageImages[index]} fill preload={index===0} sizes="(max-width:700px) 100vw, 52vw"/></div>
-        <div className={s.stageWord}><h2>{stage.title}</h2><p>{stage.line}</p></div><div className={s.stageCopy}><p>{stage.copy}</p><div className={s.outcome}><span>What we work towards</span><p>{stage.outcome}</p></div></div>
+        <div className={s.stageWord}><h2>{stage.title}</h2><p>{stage.line}</p></div><div className={s.stageCopy}><p>{stage.copy}</p><ul className={s.happens}>{stage.happens.map(item=><li key={item}>{item}</li>)}</ul><div className={s.outcome}><span>What we work towards</span><p>{stage.outcome}</p></div></div>
       </div>)}
       <div className={s.journeyControls}><p>The depth and pace of each stage reflect your objectives and the scope we agree.</p><div className={s.stageControls}><button type="button" aria-label="Previous stage" disabled={active===0} onClick={()=>choose(active-1)}>Previous</button><button type="button" aria-label="Next stage" disabled={active===4} onClick={()=>choose(active+1)}>{active<4?`Next: ${stages[active+1].title}`:'Next stage'}</button></div></div>
       <noscript><div className={s.fallback}>{stages.slice(1).map(stage=><article key={stage.id}><h2>{stage.title}</h2><p>{stage.copy}</p></article>)}</div></noscript>

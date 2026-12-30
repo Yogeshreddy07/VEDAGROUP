@@ -7,7 +7,7 @@ import { audiences } from '@/lib/content';
 const images = [
   '/images/editorial/considered-approach.webp',
   '/images/editorial/export-business-development.webp',
-  '/images/editorial/international-market-entry.webp',
+  '/images/editorial/professional-adviser-conversation.webp',
   '/images/editorial/shared-ambition.webp',
   '/images/editorial/business-development.webp',
   '/images/editorial/investor-connections.webp',

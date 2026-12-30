@@ -4,7 +4,7 @@ import Image from '@/components/resilient-image';
 import Link from 'next/link';
 
 // Cinematic call to action: the image panel opens from an inset frame to full width as it scrolls into view.
-export function CtaBand() {
+export function CtaBand({image='/images/editorial/global-perspective.webp'}:{image?:string|null}) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -28,7 +28,7 @@ export function CtaBand() {
     <section className="cta2" ref={ref} aria-labelledby="cta2-heading">
       <div className="cta2-panel">
         <div className="cta2-media" aria-hidden="true">
-          <Image src="/images/editorial/global-perspective.webp" alt="" fill quality={75} sizes="100vw" />
+          {image && <Image src={image} alt="" fill quality={75} sizes="100vw" />}
         </div>
         <span className="cta2-veil" aria-hidden="true" />
         <div className="container cta2-inner">

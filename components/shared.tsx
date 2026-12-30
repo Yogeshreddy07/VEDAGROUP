@@ -4,10 +4,8 @@ import Image from '@/components/resilient-image';
 import { serviceImages } from '@/lib/imagery';
 import Link from 'next/link';
 import { SiteFooter } from './site-footer';
-import { CtaBand } from './cta-band';
 import { SvcCarousel } from '@/components/svc-carousel';
 import { services, stages } from '@/lib/content';
-export function CTA(){return <CtaBand/>}
 export function Footer(){return <SiteFooter/>}
 export type EditorialAsset = {src:string;alt:string};
 export function EditorialImage({image,className='',priority=false,sizes='(max-width: 800px) 100vw, 45vw'}:{image:EditorialAsset;className?:string;priority?:boolean;sizes?:string}){return <div className={`editorial-image ${className}`}><Image src={image.src} alt={image.alt} fill quality={75} sizes={sizes} preload={priority} fetchPriority={priority?'high':undefined}/></div>}

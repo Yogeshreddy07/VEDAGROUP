@@ -1,8 +1,8 @@
-﻿import localFont from 'next/font/local';
+import localFont from 'next/font/local';
 import { pageMetadata, pageSchema } from '@/lib/seo';
 import { StructuredData } from '@/components/structured-data';
-import { CtaBand } from '@/components/cta-band';
 import { AudienceExplorer } from '@/components/audience-explorer';
+import { AudienceExtras } from '@/components/page-extras';
 import styles from './audiences.module.css';
 
 const openSans = localFont({
@@ -29,6 +29,6 @@ export default function Audiences() {
       </div>
     </section>
     <div className={styles.audienceSection}><AudienceExplorer/></div>
-    <CtaBand/>
+    <AudienceExtras/>
   </div>;
 }

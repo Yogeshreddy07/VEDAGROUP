@@ -4,6 +4,18 @@ export const serviceImages: Record<string, {src:string;alt:string}> = {
   'strategic-partnerships': {src:'/images/editorial/strategic-partnerships.webp',alt:'Business leaders exploring a shared commercial opportunity'},
   'growth-corporate-advisory': {src:'/images/editorial/mergers-acquisitions.webp',alt:'A private executive boardroom overlooking the city'},
 };
+export const serviceCollectionImages: Record<string, {src:string;alt:string}> = {
+  'international-market-entry': {src:'/images/editorial/business-establishment-support.webp',alt:'Illustrative business establishment setting'},
+  'international-representation': {src:'/images/editorial/international-representation.webp',alt:'Illustrative international business setting'},
+  'strategic-partnerships': {src:'/images/editorial/legal-professional-services.webp',alt:'Illustrative professional collaboration setting'},
+  'growth-corporate-advisory': {src:'/images/editorial/business-funding-finance.webp',alt:'Illustrative commercial planning setting'},
+};
+export const serviceDetailImages: Record<string, {src:string;alt:string}> = {
+  'international-market-entry': {src:'/images/editorial/service-market-detail.webp',alt:'Illustrative market analysts reviewing a wall map'},
+  'international-representation': {src:'/images/editorial/service-representation-detail.webp',alt:'Illustrative business representative welcoming a visiting executive'},
+  'strategic-partnerships': {src:'/images/editorial/service-partnership-detail.webp',alt:'Illustrative business delegations discussing a partnership'},
+  'growth-corporate-advisory': {src:'/images/editorial/service-advisory-detail.webp',alt:'Illustrative executive and adviser reviewing commercial charts'},
+};
 export const editorialImages = {
   possibility:{src:'/images/editorial/possibility-conversation.webp',alt:'International business leaders discussing their growth ambitions'},
   understanding:{src:'/images/editorial/understanding-conversation.webp',alt:'An adviser listening to a business founder in a thoughtful conversation'},

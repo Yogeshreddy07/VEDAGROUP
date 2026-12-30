@@ -82,3 +82,6 @@
  .visualLayer, .toggle:after, .contactLink { transition: none; }
  .detail:not([hidden]) { animation: none; }
 }
+
+.detail > p.detailHook { color: #fff; font-size: 21px; font-weight: 600; line-height: 1.4; letter-spacing: -.02em; margin: 0 0 14px; max-width: 520px; }
+@media (max-width:700px) { .detail > p.detailHook { font-size: 19px; } }
