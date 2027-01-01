@@ -101,7 +101,7 @@ export const advisors: TeamMember[] = [
     name: 'Mr. Selvaraj Venkatraman',
     short: 'Selvaraj Venkatraman',
     role: 'Regional Representative – Healthcare & Institutional Relations',
-    region: 'South Zone',
+    region: 'South Zone / India',
     image: '/images/team/selvaraj-venkatraman.webp',
     focus: '50% 30%',
     bio: [

@@ -167,3 +167,39 @@
 .teamLink span { transition: transform .25s ease; text-decoration: none; }
 .teamLink:hover { color: #226e71; text-decoration-color: currentColor; }
 .teamLink:hover span { transform: translateX(4px); }
+/* Founder biography: the full profile reads as one column beside a portrait that stays in view */
+.leadershipLayout { align-items: start; }
+.portrait { position: sticky; top: 110px; }
+.biography { max-width: 640px; }
+.biography > .bioLead { color: #10243a; font-size: 18px; line-height: 1.75; }
+.biography > p:not(.leadershipLabel):not(.role):not(.bioLead) { color: #3a4d5f; font-size: 16.5px; line-height: 1.8; }
+.biography > p + p { margin-top: 20px; }
+@media (max-width:700px) {
+ .portrait { position: relative; top: auto; }
+ .biography > .bioLead { font-size: 17px; }
+ .biography > p:not(.leadershipLabel):not(.role):not(.bioLead) { font-size: 16.5px; line-height: 1.75; }
+}
+/* Biography opens in place with the shared "Read full profile" control */
+.about { --ease: cubic-bezier(.2,.7,.2,1); }
+.narrowOnly { display: none; }
+.biography .profileLink { margin-top: 14px; }
+@media (max-width:700px) { .wideOnly { display: none; } .narrowOnly { display: block; } }
+.biography .more p { font-size: 16.5px; line-height: 1.8; color: #3a4d5f; }
+.biography > p:not(.leadershipLabel):not(.role), .biography .more p { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; }
+/* Closing actions for the founder profile: a primary button with a matching LinkedIn companion */
+.bioActions { display: flex; align-items: stretch; gap: 12px; margin-top: 40px; }
+.bioPrimary, .bioSecondary { display: inline-flex; align-items: center; min-height: 54px; font-size: 14px; font-weight: 600; letter-spacing: .01em; transition: background .3s, border-color .3s, color .3s; }
+.bioPrimary { gap: 26px; padding: 0 26px; background: #10243a; border: 1px solid #10243a; color: #fff; }
+.bioPrimary span { font-size: 17px; transition: transform .4s var(--ease); }
+.bioPrimary:hover, .bioPrimary:focus-visible { background: #226e71; border-color: #226e71; }
+.bioPrimary:hover span, .bioPrimary:focus-visible span { transform: translateX(5px); }
+.bioSecondary { gap: 12px; padding: 0 22px; border: 1px solid #b9c6d0; color: #10243a; }
+.bioSecondary svg { flex-shrink: 0; color: #0a66c2; transition: color .3s; }
+.bioSecondary:hover, .bioSecondary:focus-visible { border-color: #10243a; background: #fff; }
+@media (max-width:700px) {
+ .bioActions { margin-top: 34px; }
+ .bioPrimary { flex: 1; justify-content: space-between; padding: 0 22px; }
+ .bioSecondary { width: 54px; padding: 0; justify-content: center; }
+ .bioSecondaryLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .bioPrimary span { transition: none; } }

@@ -62,13 +62,20 @@ export default function OurTeam() {
         </div>
       </div>
       <nav className={`container ${styles.rail}`} aria-label="Team members" data-team-rail>
-        <ul>{team.map(m => <li key={m.slug}>
-          <a href={`#${m.slug}`} className={styles.railItem}>
-            <span className={styles.railPhoto} style={{ '--zoom': m.zoom ?? 1 } as CSSProperties}><Image src={m.image} alt="" fill preload sizes="(max-width:700px) 42vw, 14vw" style={{ objectPosition: m.focus, transformOrigin: m.focus }}/></span>
-            <span className={styles.railName}>{m.short}</span>
-            <span className={styles.railRole}>{m.region}</span>
-          </a>
-        </li>)}</ul>
+        <ul>{team.map(m => {
+          const [title, focus] = m.role.split(' – ');
+          return <li key={m.slug}>
+            <a href={`#${m.slug}`} className={styles.railItem}>
+              <span className={styles.railPhoto} style={{ '--zoom': m.zoom ?? 1 } as CSSProperties}>
+                <Image src={m.image} alt="" fill preload sizes="(max-width:700px) 56vw, 16vw" style={{ objectPosition: m.focus, transformOrigin: m.focus }}/>
+              </span>
+              <span className={styles.railRegion}>{m.region}</span>
+              <span className={styles.railName}>{m.short}</span>
+              <span className={styles.railTitle}>{title}</span>
+              <span className={styles.railFocus}>{focus}</span>
+            </a>
+          </li>;
+        })}</ul>
       </nav>
     </section>
 

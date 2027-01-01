@@ -4,6 +4,7 @@ import { StructuredData } from '@/components/structured-data';
 import { pageMetadata, pageSchema } from '@/lib/seo';
 import styles from './about.module.css';
 import { AboutMotion, PurposePanel, MarketExplorer } from '@/components/about-experience';
+import { ProfileMore } from '@/components/team-experience';
 import localFont from 'next/font/local';
 
 const openSans = localFont({
@@ -60,13 +61,21 @@ export default function About() {
           <p className={styles.leadershipLabel}>Our leadership</p>
           <h2 id="leadership-title">Harish J</h2>
           <p className={styles.role}>Founder & Director, Veda Group</p>
-          <p>Harish founded Veda Group to build an international platform for consultancy, strategic partnerships and cross-border opportunities, drawing on professional exposure across the United Kingdom, India and Dubai. His background spans around five years in education across India and the UK, in institutional outreach, admissions and stakeholder engagement, followed by MBA studies in the United Kingdom.</p>
-          <p>He served as an elected Welfare Officer at Leeds Beckett Students’ Union, founded the Leeds Welfare Club Society and worked as a Global Ambassador. His experience brings an emphasis on listening, representation and building relationships.</p>
-          <a className={styles.profileLink} href="https://www.linkedin.com/in/harish-j-567a15224/" target="_blank" rel="noopener noreferrer">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.53v16.94c0 .85.69 1.53 1.55 1.53h16.9c.86 0 1.55-.68 1.55-1.53V3.53c0-.85-.69-1.53-1.55-1.53ZM7.93 18.75H4.98V9.2h2.95v9.55ZM6.45 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.3 10.85H15.8V14.1c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.51V9.2h2.83v1.3h.04c.39-.74 1.35-1.53 2.78-1.53 2.98 0 3.53 1.96 3.53 4.51v5.27Z"/></svg>
-            View LinkedIn profile<span className={styles.srOnly}> (opens in a new tab)</span>
-          </a>
-          <Link className={styles.teamLink} href="/our-team">Meet the full team <span aria-hidden="true">&#8594;</span></Link>
+          <p className={styles.bioLead}>Harish J is the Founder of Veda Group, bringing together an international outlook, business development experience, institutional engagement and a strong commitment to building meaningful relationships across borders. With professional exposure across the United Kingdom, India and Dubai, his vision is centred on developing Veda Group as an international platform for consultancy, strategic partnerships, business development and cross-border opportunities.</p>
+          <p className={styles.wideOnly}>With approximately five years of experience in the education sector across India and the UK, Harish has developed a strong foundation in institutional outreach, stakeholder engagement, admissions and relationship management. His professional journey has been complemented by active involvement in public affairs, community leadership and international engagement, with a particular interest in connecting institutions, organisations, businesses and people to create opportunities for mutual growth.</p>
+          <ProfileMore name="Harish J">
+            <p className={styles.narrowOnly}>With approximately five years of experience in the education sector across India and the UK, Harish has developed a strong foundation in institutional outreach, stakeholder engagement, admissions and relationship management. His professional journey has been complemented by active involvement in public affairs, community leadership and international engagement, with a particular interest in connecting institutions, organisations, businesses and people to create opportunities for mutual growth.</p>
+            <p>His leadership journey began with a longstanding commitment to representation and community service. During his school years, he held student leadership responsibilities through the National Cadet Corps (NCC), serving as Vice-Captain and School Pupil Leader. Continuing this commitment in the UK, he served as a Global Ambassador and founded the Leeds Welfare Club Society before being elected Welfare Officer at Leeds Beckett Students’ Union, representing a student community of more than 25,000. These experiences strengthened his understanding of public representation, institutional engagement, advocacy and inclusive leadership.</p>
+            <p>Having pursued MBA studies in the United Kingdom, Harish brings an international perspective shaped by academic development, professional experience and cross-cultural engagement. His interests extend to public affairs, institutional and government-related engagement, international business relationships, social development and initiatives that create a positive impact within communities.</p>
+            <p>As Founder of Veda Group, Harish is focused on developing an international professional network and bringing together experienced individuals, institutions and business partners across diverse sectors. His vision is to facilitate meaningful collaborations, support cross-border business opportunities and develop consultancy and partnership initiatives that connect capabilities with real-world needs.</p>
+            <p>Driven by an ambition to contribute beyond conventional business development, Harish believes that sustainable progress comes through collaboration, opportunity creation and social responsibility. His long-term vision is to build Veda Group into a trusted international organisation that combines professional expertise, strategic relationships and a commitment to wider societal development.</p>
+          </ProfileMore>
+          <div className={styles.bioActions}>
+            <Link className={styles.bioPrimary} href="/our-team">Meet the full team <span aria-hidden="true">&#8594;</span></Link>
+            <a className={styles.bioSecondary} href="https://www.linkedin.com/in/harish-j-567a15224/" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.53v16.94c0 .85.69 1.53 1.55 1.53h16.9c.86 0 1.55-.68 1.55-1.53V3.53c0-.85-.69-1.53-1.55-1.53ZM7.93 18.75H4.98V9.2h2.95v9.55ZM6.45 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.3 10.85H15.8V14.1c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.51V9.2h2.83v1.3h.04c.39-.74 1.35-1.53 2.78-1.53 2.98 0 3.53 1.96 3.53 4.51v5.27Z"/></svg><span className={styles.bioSecondaryLabel}>LinkedIn</span><span className={styles.srOnly}> profile of Harish J (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

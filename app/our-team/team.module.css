@@ -15,13 +15,23 @@
 .line > span { display: block; }
 .heroCopy { color: #c2ced8; font-size: 17px; line-height: 1.8; max-width: 440px; }
 .rail { margin-top: 64px; }
-.rail ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+.rail ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 22px; list-style: none; margin: 0; padding: 0; }
 .railItem { display: flex; flex-direction: column; gap: 4px; color: #fff; transition: opacity .45s ease; }
-.railPhoto { position: relative; display: block; aspect-ratio: 3/4; overflow: hidden; background: #163247; margin-bottom: 14px; transition: transform .35s var(--ease); }
+.railPhoto { position: relative; display: block; aspect-ratio: 4/5; overflow: hidden; background: #163247; margin-bottom: 20px; transition: transform .35s var(--ease); }
 .railPhoto img { object-fit: cover; transform: scale(calc(var(--zoom, 1) * 1.02)); transition: transform .9s var(--ease), filter .6s ease; filter: saturate(.85); }
 .railPhoto:after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #071e3199, transparent 45%); transition: opacity .5s ease; }
-.railName { display: flex; align-items: baseline; gap: 8px; font-size: 15px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; transition: color .3s; }
-.railRole { font-size: 13px; color: #9fb2c0; line-height: 1.5; }
+.railName { display: flex; align-items: baseline; gap: 8px; font-size: 16px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; transition: color .3s; }
+.railRegion { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--mint); line-height: 1.4; margin-bottom: 8px; }
+.railTitle { font-size: 13.5px; font-weight: 500; color: #dbe6ea; line-height: 1.45; margin-top: 8px; }
+.railFocus { font-size: 13px; color: #93a8b7; line-height: 1.55; margin-top: 2px; text-wrap: balance; }
+/* Every caption line shares a row across the team, whatever its length */
+@supports (grid-template-rows: subgrid) {
+ @media (min-width:701px) {
+  .rail ul { row-gap: 0; }
+  .rail li { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+  .railItem { grid-row: 1 / span 5; display: grid; grid-template-rows: subgrid; gap: 0; }
+ }
+}
 .railItem:hover .railPhoto img, .railItem:focus-visible .railPhoto img { transform: scale(calc(var(--zoom, 1) * 1.08)); filter: none; }
 .railItem:hover .railPhoto:after, .railItem:focus-visible .railPhoto:after { opacity: 0; }
 .railItem:hover .railName, .railItem:focus-visible .railName { color: var(--mint); }
@@ -104,20 +114,22 @@
 .profileHead .role { margin-bottom: 26px; }
 .profileBody > p { font-size: 17px; line-height: 1.8; color: #3a4d5f; }
 .profileBody > p.lead { color: #10243a; font-size: 18px; line-height: 1.75; }
-.profileBody > p, .more p { hyphens: manual; overflow-wrap: break-word; }
+/* Biographies read as even blocks: justified, with hyphenation so word spacing stays tight */
+.profileBody > p, .more p { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; overflow-wrap: break-word; }
 .profileBody > p + p { margin-top: 20px; }
 .narrowOnly { display: none; }
 
 @media (min-width:1600px) { .hero h1 { font-size: 68px; } }
 @media (max-width:1100px) {
- .rail ul { gap: 12px; }
+ .rail ul { column-gap: 14px; }
  .railName { font-size: 14px; }
  .profile, .profile[data-flip=true] { column-gap: 6%; }
 }
+/* Tablets: three portraits per row keep the captions in proportion */
+@media (min-width:701px) and (max-width:1180px) { .rail ul { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; } .rail li { margin-bottom: 40px; } .railPhoto { aspect-ratio: 5/5.4; } }
 @media (max-width:980px) { .hero { margin-top: -73px; padding-top: calc(73px + 48px); } }
 @media (max-width:900px) {
  .heroHeading, .advisorsHeading { grid-template-columns: 1fr; gap: 22px; }
- .rail ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 14px; }
 }
 @media (max-width:700px) {
  .hero { padding-bottom: 48px; }
@@ -130,9 +142,10 @@
  .rail ul[data-edge=end] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%); mask-image: linear-gradient(90deg, transparent, #000 16%); }
  .rail ul[data-edge=none] { -webkit-mask-image: none; mask-image: none; }
  .rail ul::-webkit-scrollbar { display: none; }
- .rail li { flex: 0 0 38%; scroll-snap-align: start; }
+ .rail li { flex: 0 0 52%; scroll-snap-align: start; }
  .railName { font-size: 14px; }
- .railRole { font-size: 12px; }
+ .railTitle { font-size: 13px; }
+ .railFocus { font-size: 12.5px; }
  .wideOnly { display: none; }
  .narrowOnly { display: block; }
  /* Mobile profiles: a full-bleed portrait carries the name, then the story */
