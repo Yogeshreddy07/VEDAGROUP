@@ -8,6 +8,7 @@ import { CtaBand } from '@/components/cta-band';
 const backgrounds: Record<string, string | null> = {
   '/': '/images/editorial/global-perspective.webp',
   '/about': '/images/editorial/cta-about.webp',
+  '/our-team': null,
   '/who-we-help': '/images/editorial/cta-audiences.webp',
   '/services': '/images/editorial/cta-services.webp',
   '/services/international-market-entry': '/images/editorial/cta-market-entry.webp',

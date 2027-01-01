@@ -831,3 +831,8 @@ html.motion .cta2-inner>*:not([data-revealed=done]){transition:opacity .9s var(-
 html.motion :is(.relationship-image,.about-strip-image,.intro-image){clip-path:none!important}
 
 .header.is-scrolled{background:#fff}
+/* Nine primary links: keep the desktop header and footer on one line each */
+@media(min-width:981px) and (max-width:1100px){.navigation{gap:18px}.nav-links{gap:15px}}
+@media(min-width:981px){.nav-cta .button{white-space:nowrap}}
+@media(min-width:1101px){.ft-nav{column-gap:clamp(18px,1.6vw,28px)}}
+@media(min-width:1101px){.ft-top{grid-template-columns:1fr auto}.ft-nav{grid-column:1/-1;grid-row:2;justify-content:flex-start}}

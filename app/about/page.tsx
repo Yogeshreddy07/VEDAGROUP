@@ -54,18 +54,19 @@ export default function About() {
     <section id="leadership" className={styles.leadership} aria-labelledby="leadership-title">
       <div className={`container ${styles.leadershipLayout}`}>
         <div className={styles.portrait}>
-          <Image src="/images/harish-j.jpg" alt="Harish J, Director at Veda Group" fill sizes="(max-width:700px) 100vw, 36vw"/>
+          <Image src="/images/harish-j.jpg" alt="Harish J, Founder & Director at Veda Group" fill sizes="(max-width:700px) 100vw, 36vw"/>
         </div>
         <div className={styles.biography}>
           <p className={styles.leadershipLabel}>Our leadership</p>
           <h2 id="leadership-title">Harish J</h2>
-          <p className={styles.role}>Director, Veda Group</p>
-          <p>Harish’s background spans higher education, student representation and stakeholder engagement. After working in outreach and admissions in India, he moved to the United Kingdom for MBA studies.</p>
+          <p className={styles.role}>Founder & Director, Veda Group</p>
+          <p>Harish founded Veda Group to build an international platform for consultancy, strategic partnerships and cross-border opportunities, drawing on professional exposure across the United Kingdom, India and Dubai. His background spans around five years in education across India and the UK, in institutional outreach, admissions and stakeholder engagement, followed by MBA studies in the United Kingdom.</p>
           <p>He served as an elected Welfare Officer at Leeds Beckett Students’ Union, founded the Leeds Welfare Club Society and worked as a Global Ambassador. His experience brings an emphasis on listening, representation and building relationships.</p>
           <a className={styles.profileLink} href="https://www.linkedin.com/in/harish-j-567a15224/" target="_blank" rel="noopener noreferrer">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.53v16.94c0 .85.69 1.53 1.55 1.53h16.9c.86 0 1.55-.68 1.55-1.53V3.53c0-.85-.69-1.53-1.55-1.53ZM7.93 18.75H4.98V9.2h2.95v9.55ZM6.45 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.3 10.85H15.8V14.1c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.51V9.2h2.83v1.3h.04c.39-.74 1.35-1.53 2.78-1.53 2.98 0 3.53 1.96 3.53 4.51v5.27Z"/></svg>
             View LinkedIn profile<span className={styles.srOnly}> (opens in a new tab)</span>
           </a>
+          <Link className={styles.teamLink} href="/our-team">Meet the full team <span aria-hidden="true">&#8594;</span></Link>
         </div>
       </div>
     </section>

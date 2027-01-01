@@ -28,7 +28,8 @@ test('canonical origin rejects paths, credentials and non-web protocols', () => 
   for (const value of ['https://example.com/path', 'https://user:pass@example.com', 'javascript:alert(1)', 'https://example.com?q=x']) assert.throws(() => resolveSiteUrl(value));
 });
 test('sitemap excludes unfinished pages and service breadcrumbs preserve hierarchy', () => {
-  assert.equal(searchPages.length, 11);
+  assert.equal(searchPages.length, 12);
+  assert.ok(searchPages.includes('/our-team'));
   for (const path of ['/privacy', '/cookies', '/terms', '/insights', '/careers', '/events']) assert.ok(!searchPages.includes(path));
   const graph = pageSchema('/services/international-market-entry', 'Market Entry & International Expansion', 'Market entry support')['@graph'];
   const breadcrumb = graph.find(node => node['@type'] === 'BreadcrumbList')!;

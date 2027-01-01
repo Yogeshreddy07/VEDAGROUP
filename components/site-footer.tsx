@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { markets } from '@/lib/content';
 
 const nav: [string, string][] = [
-  ['About Us', '/about'], ['Services', '/services'], ['Who We Help', '/who-we-help'], ['Industries', '/industries'],
+  ['About Us', '/about'], ['Our Team', '/our-team'], ['Services', '/services'], ['Who We Help', '/who-we-help'], ['Industries', '/industries'],
   ['Our Approach', '/our-approach'], ['Careers', '/careers'], ['Events', '/events'],
 ];
 const giant = 'VEDA GROUP'.split('');

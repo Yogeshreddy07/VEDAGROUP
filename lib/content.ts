@@ -42,7 +42,7 @@ export const stages = [
  ['Connect','Where appropriate, support introductions and commercial relationship development.'],
  ['Progress','Coordinate agreed follow-up and review progress together.']
 ];
-export const pages = [ '/','/about','/services',...services.map(s=>'/services/'+s.slug),'/who-we-help','/industries','/our-approach','/contact','/privacy','/cookies','/terms'];
+export const pages = [ '/','/about','/our-team','/services',...services.map(s=>'/services/'+s.slug),'/who-we-help','/industries','/our-approach','/contact','/privacy','/cookies','/terms'];
 
 // Only substantive published pages belong in search; legal drafts and empty Insights, Careers and Events are excluded.
 export const searchPages = pages.filter(path => !['/privacy', '/cookies', '/terms', '/insights', '/careers', '/events'].includes(path));
