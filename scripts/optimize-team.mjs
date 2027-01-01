@@ -10,7 +10,6 @@ const jobs = [
   ['Team images/Mr. Vivek Sankaran.jpeg', 'vivek-sankaran'],
   ['Team images/Mr. Muthu Palaniappan.jpeg', 'muthu-palaniappan'],
   ['Team images/Mr. Selvaraj Venkatraman.jpeg', 'selvaraj-venkatraman'],
-  ['public/images/harish-j.jpg', 'harish-j'],
 ];
 for (const [src, name, crop] of jobs) {
   let img = sharp(src).rotate();

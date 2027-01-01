@@ -1,4 +1,5 @@
-// Team profiles, in the order set in "Team images/Team content.md": the Founder first, then advisors 1–5, then the regional representative.
+// Team profiles, in the order set in "Team images/Team content.md": advisors 1–5, then the regional representative.
+// Harish J (Founder & Director) appears on the About page only.
 export type TeamMember = {
   slug: string;
   name: string;
@@ -12,24 +13,6 @@ export type TeamMember = {
   /** Extra magnification for the small hero-rail thumbnail, for full-length photographs. */
   zoom?: number;
   bio: string[];
-};
-
-export const founder: TeamMember = {
-  slug: 'harish-j',
-  name: 'Harish J',
-  short: 'Harish J',
-  role: 'Founder & Director',
-  region: 'Veda Group',
-  image: '/images/team/harish-j.webp',
-  focus: '50% 25%',
-  bio: [
-    'Harish J is the Founder of Veda Group, bringing together an international outlook, business development experience, institutional engagement and a strong commitment to building meaningful relationships across borders. With professional exposure across the United Kingdom, India and Dubai, his vision is centred on developing Veda Group as an international platform for consultancy, strategic partnerships, business development and cross-border opportunities.',
-    'With approximately five years of experience in the education sector across India and the UK, Harish has developed a strong foundation in institutional outreach, stakeholder engagement, admissions and relationship management. His professional journey has been complemented by active involvement in public affairs, community leadership and international engagement, with a particular interest in connecting institutions, organisations, businesses and people to create opportunities for mutual growth.',
-    'His leadership journey began with a longstanding commitment to representation and community service. During his school years, he held student leadership responsibilities through the National Cadet Corps (NCC), serving as Vice-Captain and School Pupil Leader. Continuing this commitment in the UK, he served as a Global Ambassador and founded the Leeds Welfare Club Society before being elected Welfare Officer at Leeds Beckett Students’ Union, representing a student community of more than 25,000. These experiences strengthened his understanding of public representation, institutional engagement, advocacy and inclusive leadership.',
-    'Having pursued MBA studies in the United Kingdom, Harish brings an international perspective shaped by academic development, professional experience and cross-cultural engagement. His interests extend to public affairs, institutional and government-related engagement, international business relationships, social development and initiatives that create a positive impact within communities.',
-    'As Founder of Veda Group, Harish is focused on developing an international professional network and bringing together experienced individuals, institutions and business partners across diverse sectors. His vision is to facilitate meaningful collaborations, support cross-border business opportunities and develop consultancy and partnership initiatives that connect capabilities with real-world needs.',
-    'Driven by an ambition to contribute beyond conventional business development, Harish believes that sustainable progress comes through collaboration, opportunity creation and social responsibility. His long-term vision is to build Veda Group into a trusted international organisation that combines professional expertise, strategic relationships and a commitment to wider societal development.',
-  ],
 };
 
 export const advisors: TeamMember[] = [
@@ -129,4 +112,4 @@ export const advisors: TeamMember[] = [
   },
 ];
 
-export const team = [founder, ...advisors];
+export const team = advisors;

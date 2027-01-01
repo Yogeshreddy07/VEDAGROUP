@@ -40,6 +40,14 @@ export const industryProfiles = [
     service:'strategic-partnerships',serviceLabel:'Institutional partnership support',
   },
   {
+    id:'healthcare',
+    hook:'Care that crosses borders starts with trust.',
+    story:'Hospitals, clinics, medical institutions and healthcare suppliers increasingly look beyond their home market for partners, expertise and new opportunities. Progress depends on reaching the right organisations and building confidence on both sides. We identify relevant healthcare organisations and institutional partners, coordinate introductions with medical professionals and support the relationships that follow, working alongside qualified specialists where clinical or regulatory expertise is needed.',title:'Healthcare',image:'/images/editorial/industry-healthcare.webp',alt:'Illustrative team of doctors discussing a case in a modern clinical setting',
+    description:'For healthcare organisations, medical institutions and suppliers exploring international collaboration.',
+    support:['Identify healthcare organisations and institutional partners','Coordinate introductions with medical institutions and professionals','Work alongside qualified specialists on clinical and regulatory matters'],
+    service:'strategic-partnerships',serviceLabel:'Healthcare partnership support',
+  },
+  {
     id:'technology',
     hook:'A presence clients can feel.',
     story:'Technology and professional service firms often attract early interest abroad, then struggle to convert it without someone on the ground. Clients and channel partners want a local point of contact who understands both sides. We identify prospective clients and partners, provide local commercial representation and coordinate the meetings that build a lasting presence.',title:'Technology & services',image:'/images/editorial/industry-technology.webp',alt:'Illustrative technician inspecting server racks in a data centre',
