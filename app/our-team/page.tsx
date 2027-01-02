@@ -47,6 +47,23 @@ function Profile({ member, index }: { member: TeamMember; index: number }) {
   </article>;
 }
 
+function railItems() {
+  return team.map(m => {
+    const [title, focus] = m.role.split(' – ');
+    return <li key={m.slug}>
+      <a href={`#${m.slug}`} className={styles.railItem} draggable={false}>
+        <span className={styles.railPhoto} style={{ '--zoom': m.zoom ?? 1 } as CSSProperties}>
+          <Image src={m.image} alt="" fill preload sizes="(max-width:700px) 48vw, 16vw" draggable={false} style={{ objectPosition: m.focus, transformOrigin: m.focus }}/>
+        </span>
+        <span className={styles.railRegion}>{m.region}</span>
+        <span className={styles.railName}>{m.short}</span>
+        <span className={styles.railTitle}>{title}</span>
+        <span className={styles.railFocus}>{focus}</span>
+      </a>
+    </li>;
+  });
+}
+
 export default function OurTeam() {
   return <div className={`${styles.team} ${openSans.variable}`} data-team-page>
     <TeamMotion/>
@@ -62,20 +79,13 @@ export default function OurTeam() {
         </div>
       </div>
       <nav className={`container ${styles.rail}`} aria-label="Team members" data-team-rail>
-        <ul>{team.map(m => {
-          const [title, focus] = m.role.split(' – ');
-          return <li key={m.slug}>
-            <a href={`#${m.slug}`} className={styles.railItem}>
-              <span className={styles.railPhoto} style={{ '--zoom': m.zoom ?? 1 } as CSSProperties}>
-                <Image src={m.image} alt="" fill preload sizes="(max-width:700px) 56vw, 16vw" style={{ objectPosition: m.focus, transformOrigin: m.focus }}/>
-              </span>
-              <span className={styles.railRegion}>{m.region}</span>
-              <span className={styles.railName}>{m.short}</span>
-              <span className={styles.railTitle}>{title}</span>
-              <span className={styles.railFocus}>{focus}</span>
-            </a>
-          </li>;
-        })}</ul>
+        <div className={styles.railViewport} data-rail-viewport>
+          <div className={styles.railTrack} data-rail-track>
+            <ul>{railItems()}</ul>
+            {/* Second pass of the same portraits so the rolling rail loops without a seam; hidden from assistive tech and focus */}
+            <ul className={styles.railClone} aria-hidden="true" inert>{railItems()}</ul>
+          </div>
+        </div>
       </nav>
     </section>
 

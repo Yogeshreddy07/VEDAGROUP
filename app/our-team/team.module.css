@@ -38,8 +38,8 @@
 .railItem:active .railPhoto { transform: scale(.97); }
 /* Spotlight: on pointer devices, the portrait under the cursor leads and the rest recede */
 @media (hover:hover) and (pointer:fine) {
- .rail ul:has(.railItem:hover) .railItem:not(:hover) { opacity: .42; }
- .rail ul:has(.railItem:hover) .railItem:not(:hover) .railPhoto img { filter: saturate(.4); }
+ .rail:has(.railItem:hover) .railItem:not(:hover) { opacity: .42; }
+ .rail:has(.railItem:hover) .railItem:not(:hover) .railPhoto img { filter: saturate(.4); }
 }
 
 /* Arrival: label, masked headline lines, copy, then the portraits in sequence */
@@ -48,7 +48,7 @@
 .team[data-ready=true] .line + .line > span { animation-delay: .2s; }
 .team[data-ready=true] .heroCopy { animation: arrival .9s var(--ease) .38s backwards; }
 .team[data-ready=true] .rail li { animation: rise 1.1s var(--ease) backwards; animation-delay: calc(.42s + var(--n, 0) * .07s); }
-.rail li:nth-child(2) { --n: 1; } .rail li:nth-child(3) { --n: 2; } .rail li:nth-child(4) { --n: 3; } .rail li:nth-child(5) { --n: 4; } .rail li:nth-child(6) { --n: 5; } 
+.rail li:nth-child(2) { --n: 1; } .rail li:nth-child(3) { --n: 2; } .rail li:nth-child(4) { --n: 3; } .rail li:nth-child(5) { --n: 4; } .rail li:nth-child(6) { --n: 5; } .rail li:nth-child(7) { --n: 6; }
 @keyframes arrival { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes line-up { from { transform: translateY(108%); } to { transform: none; } }
 @keyframes rise { from { opacity: 0; transform: translateY(48px); clip-path: inset(22% 0 0 0); } to { opacity: 1; transform: none; clip-path: inset(0); } }
@@ -174,4 +174,26 @@
  .team [data-team-reveal] > *, .team [data-team-photo], .team [data-team-photo] img, .railPhoto img, .railItem, .more, .more[data-open=true], .moreButton, .moreButton svg, .moreVertical { transition: none; }
  .more[data-open=true] .moreInner > p, .moreLabel { animation: none; }
  .team [data-team-photo] img { translate: none; scale: 1; }
+}
+
+/* Stepping rail: whole portraits only. Every few seconds the row glides one portrait along,
+   the leaving portrait fades as the next arrives, and it loops so no one reads as first.
+   Switched on by script; without it (or with reduced motion) the static layout above stays. */
+.rail .railClone { display: none; }
+.rail[data-marquee=on] { --per: 6; --g: 20px; }
+.rail[data-marquee=on] .railViewport { container-type: inline-size; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.rail[data-dragging] .railViewport { cursor: grabbing; }
+.rail[data-marquee=on] .railTrack { display: flex; gap: var(--g); width: max-content; transition: transform 1.15s cubic-bezier(.65,0,.35,1); }
+.rail[data-marquee=on] ul, .rail[data-marquee=on] .railClone { display: flex; gap: var(--g); overflow: visible; padding: 0; margin: 0; scroll-snap-type: none; -webkit-mask-image: none; mask-image: none; }
+.rail[data-marquee=on] li { display: block; flex: 0 0 calc((100cqw - (var(--per) - 1) * var(--g)) / var(--per)); margin: 0; opacity: 0; transition: opacity .9s ease; }
+.rail[data-marquee=on] li[data-in] { opacity: 1; }
+.rail[data-instant] .railTrack, .rail[data-instant] li, .rail[data-dragging] .railTrack { transition: none; }
+.rail[data-dragging] li { opacity: 1; }
+.rail[data-marquee=on] .railItem { display: flex; flex-direction: column; gap: 0; }
+.rail[data-marquee=on] .railName { min-height: calc(2em * 1.35); }
+.rail[data-marquee=on] .railTitle { min-height: calc(2em * 1.45); }
+@media (min-width:701px) and (max-width:1180px) { .rail[data-marquee=on] { --per: 4; } }
+@media (max-width:700px) {
+ .rail[data-marquee=on] { --per: 2; --g: 12px; }
+ .rail[data-marquee=on] .railViewport { margin-left: 20px; margin-right: 20px; }
 }
