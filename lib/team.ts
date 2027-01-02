@@ -1,4 +1,4 @@
-// Team profiles, in the order set in "Team images/Team content.md": advisors 1–5, then the regional representative.
+// Team profiles, in the order set in "Team images/Team content.md": advisors and partners, then the regional representative. Rajkumar Rajarethinam sits fifth, before Muthu Palaniappan.
 // Harish J (Founder & Director) appears on the About page only.
 export type TeamMember = {
   slug: string;
@@ -69,33 +69,50 @@ export const advisors: TeamMember[] = [
     slug: 'vivek-sankaran',
     name: 'Mr. Vivek Sankaran',
     short: 'Vivek Sankaran',
-    role: 'Senior Strategic Advisor – Global Logistics & Trade',
+    role: 'International Sourcing & Trade Partner',
     region: 'India',
     image: '/images/team/vivek-sankaran.webp',
     focus: '50% 22%',
     bio: [
-      'Mr. Vivek Sankaran is an accomplished international logistics and trade professional with over 20 years of experience in freight forwarding, global freight management, commercial operations and strategic business development. As Senior Strategic Advisor – Global Logistics & Trade at Veda Group, he brings strong industry knowledge in international freight solutions, cross-border trade, commercial strategy and global logistics partnerships.',
-      'His professional background includes senior sales and management positions with established organisations such as APL Logistics, LF Logistics (a Li & Fung company) and SAR Transport Systems. His expertise covers ocean freight, import and export operations, project cargo, cross-trade shipments, freight negotiations, client relationship management and business development.',
-      'His industry experience spans textiles, chemicals, minerals, agriculture, automotive, retail, machinery and industrial cargo, with exposure to international markets across Asia, the Middle East, Africa, Europe and the USA.',
-      'At Veda Group, his focus includes global logistics opportunities, international trade development, strategic commercial partnerships and integrated freight and supply-chain solutions.',
+      'Mr. Vivek Sankaran is an accomplished international logistics and trade professional with over 20 years of experience in freight forwarding, global freight management, commercial operations and business development. As International Sourcing & Trade Partner at Veda Group, he brings extensive industry knowledge, international supplier and agent relationships, and expertise in cross-border trade, raw material sourcing and global logistics.',
+      'His professional background includes senior sales and management positions with established organisations such as APL Logistics, LF Logistics (a Li & Fung company) and SAR Transport Systems. His expertise covers international sourcing and procurement, raw material sourcing, ocean freight, import and export operations, project cargo, cross-trade shipments, freight negotiations, supplier and client relationship management, and business development.',
+      'His industry experience spans textiles, chemicals, minerals, agriculture, automotive, retail, machinery, industrial cargo and raw material supply chains, with professional exposure across Asia, the Middle East, Africa, Europe and the USA.',
+      'At Veda Group, his focus includes international sourcing opportunities, raw material procurement, supplier and business relationships, import-export development, commercial negotiations and integrated freight and supply-chain solutions.',
+    ],
+  },
+
+  {
+    slug: 'rajkumar-rajarethinam',
+    name: 'Mr. Rajkumar Rajarethinam',
+    short: 'Rajkumar Rajarethinam',
+    role: 'International Trade & Distribution Partner',
+    region: 'UK',
+    image: '/images/team/rajkumar-rajarethinam.webp',
+    focus: '50% 30%',
+    bio: [
+      'Mr. Rajkumar Rajarethinam is an accomplished entrepreneur and business professional with over 20 years of experience in international trade, automotive distribution, commercial operations and multi-sector business development. As International Trade & Distribution Partner at Veda Group, he brings extensive experience in developing distribution networks, managing commercial relationships, identifying trading opportunities and supporting business expansion.',
+      'As Founder of JRK Traders, he leads an established regional distribution network spanning five districts in South India, representing ENEOS, a leading Japanese lubricant and automotive products brand, alongside automotive filtration and service ventures. His experience includes managing supplier and distributor relationships, regional market development, product distribution and commercial operations.',
+      'His broader expertise encompasses business establishment and expansion, including greenfield commercial ventures such as setting up a full-scale wheel alignment centre. He also brings practical experience in end-to-end logistics, transportation management, financial administration and accounting, providing a well-rounded understanding of the operational and commercial requirements of running and growing businesses.',
+      'At Veda Group, his focus includes international trade and distribution opportunities, supplier and business relationships, commercial network development, market expansion and cross-border business collaborations. His entrepreneurial experience and understanding of distribution-led business models add valuable commercial expertise to Veda Group’s international professional network.',
     ],
   },
   {
     slug: 'muthu-palaniappan',
     name: 'Mr. Muthu Palaniappan',
     short: 'Muthu Palaniappan',
-    role: 'Senior Strategic Advisor – Technology & Strategic Partnerships',
+    role: 'Strategic Partnerships Advisor',
     region: 'UK',
     image: '/images/team/muthu-palaniappan.webp',
     focus: '50% 8%',
     zoom: 1.6,
     bio: [
-      'Mr. Muthu Palaniappan brings 21 years of experience across IT, retail, strategic consulting and business relationship leadership, with professional exposure spanning India, the United States and the United Kingdom. As Senior Strategic Advisor – Technology & Strategic Partnerships at Veda Group, he contributes expertise in cross-border partnerships, commercial opportunity development, strategic deal shaping and senior stakeholder engagement.',
+      'Mr. Muthu Palaniappan brings 21 years of experience across IT, retail, strategic consulting and business relationship leadership, with professional exposure spanning India, the United States and the United Kingdom. As Strategic Partnerships Advisor at Veda Group, he contributes expertise in cross-border partnerships, commercial opportunity development, strategic deal shaping and senior stakeholder engagement.',
       'His experience includes leading senior client relationships in UK grocery retail and successfully closing multi-year, multi-million-pound engagements in Data & AI (2025) and Digital & Marketing (2026). His work also encompasses emerging opportunities in loyalty, marketplace development, data-led products, e-commerce and digital transformation.',
-      'With a strong understanding of both technology and commercial priorities, Mr. Palaniappan brings a practical approach to assessing partner alignment, developing business relationships and turning international opportunities into structured commercial collaborations.',
+      'With a strong understanding of technology and commercial priorities, Mr. Palaniappan brings a practical approach to assessing partner alignment, developing business relationships, structuring commercial propositions and turning international opportunities into meaningful collaborations.',
       'His professional credentials include Growth & Transformation from INSEAD, Retail Domain Consultant certification, and SAFe Agilist and DevOps Practitioner qualifications.',
     ],
   },
+
   {
     slug: 'selvaraj-venkatraman',
     name: 'Mr. Selvaraj Venkatraman',

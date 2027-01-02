@@ -15,7 +15,7 @@
 .line > span { display: block; }
 .heroCopy { color: #c2ced8; font-size: 17px; line-height: 1.8; max-width: 440px; }
 .rail { margin-top: 64px; }
-.rail ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 22px; list-style: none; margin: 0; padding: 0; }
+.rail ul { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0 20px; list-style: none; margin: 0; padding: 0; }
 .railItem { display: flex; flex-direction: column; gap: 4px; color: #fff; transition: opacity .45s ease; }
 .railPhoto { position: relative; display: block; aspect-ratio: 4/5; overflow: hidden; background: #163247; margin-bottom: 20px; transition: transform .35s var(--ease); }
 .railPhoto img { object-fit: cover; transform: scale(calc(var(--zoom, 1) * 1.02)); transition: transform .9s var(--ease), filter .6s ease; filter: saturate(.85); }
@@ -113,7 +113,7 @@
 .profileHead h3 { font-size: clamp(32px,3vw,44px); font-weight: 700; line-height: 1.12; color: #10243a; }
 .profileHead .role { margin-bottom: 26px; }
 .profileBody > p { font-size: 17px; line-height: 1.8; color: #3a4d5f; }
-.profileBody > p.lead { color: #10243a; font-size: 18px; line-height: 1.75; }
+.profileBody > p.lead { color: #10243a; font-size: 17px; line-height: 1.8; }
 /* Biographies read as even blocks: justified, with hyphenation so word spacing stays tight */
 .profileBody > p, .more p { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; overflow-wrap: break-word; }
 .profileBody > p + p { margin-top: 20px; }
@@ -126,7 +126,7 @@
  .profile, .profile[data-flip=true] { column-gap: 6%; }
 }
 /* Tablets: three portraits per row keep the captions in proportion */
-@media (min-width:701px) and (max-width:1180px) { .rail ul { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; } .rail li { margin-bottom: 40px; } .railPhoto { aspect-ratio: 5/5.4; } }
+@media (min-width:701px) and (max-width:1180px) { .rail ul { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 20px; } .rail li { margin-bottom: 40px; } .railPhoto { aspect-ratio: 5/5.4; } }
 @media (max-width:980px) { .hero { margin-top: -73px; padding-top: calc(73px + 48px); } }
 @media (max-width:900px) {
  .heroHeading, .advisorsHeading { grid-template-columns: 1fr; gap: 22px; }

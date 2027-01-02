@@ -8,6 +8,7 @@ const jobs = [
   ['Team images/Mr. Shivalkar Paramanandam.jpeg', 'shivalkar-paramanandam'],
   ['Team images/Dr. L. Suma Yadav.jpeg', 'suma-yadav'],
   ['Team images/Mr. Vivek Sankaran.jpeg', 'vivek-sankaran'],
+  ['Team images/Mr. Rajkumar Rajarethinam.jpeg', 'rajkumar-rajarethinam'],
   ['Team images/Mr. Muthu Palaniappan.jpeg', 'muthu-palaniappan'],
   ['Team images/Mr. Selvaraj Venkatraman.jpeg', 'selvaraj-venkatraman'],
 ];
